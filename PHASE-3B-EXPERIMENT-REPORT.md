@@ -26,13 +26,18 @@ existing public `GoalManager` API and fixed-capacity instances. No production
 file, public API, `GoalState` variant, dependency, ADR, `tar-core`, or
 `tar-edge-c3` file was changed.
 
-The repository checkout contained no ADR-021 document or matching reference;
-the hypotheses above therefore come from the request's explicit summary, not
-from an independent review of the ADR text. The starting repository revision
-was `43a7487c46e732b5b76a7ca97c9581f17c34ef65` (`main`). The tested experiment
-code is committed at
+The checkout used for the experiment contained no ADR-021 document or matching
+reference; the hypotheses above were therefore taken from the request's
+explicit summary, not from an independent review of the ADR text. They were
+checked afterwards against ADR-021, which is **Accepted** in the `ecosystem`
+repository at commit `a18ba49d369d151365a7a55f9173f8d0304db1f1` (branch
+`fase-3b-tgm-design`) with normative choices A2 + B1 + C1 + D1 + E1; no mismatch
+was found. The starting repository revision was
+`43a7487c46e732b5b76a7ca97c9581f17c34ef65` (`main`, 61 baseline tests). The
+tested experiment code is committed at
 `9c913a1bda68c5543179d6e4f36af63edabb665c` on branch
-`fase-3b-tgm-design`.
+`fase-3b-tgm-design`; the original report was committed at
+`1e4ebaa5e98af9eb020efcac122a773580ab7700`.
 
 ## Results
 
@@ -52,8 +57,10 @@ All six experiment tests passed. They demonstrate:
 6. `next_ready` repeatedly chooses the highest-priority eligible goal and
    breaks equal-priority ties by lowest ID, including after ancestor failure.
 
-The full workspace test run passed **70 tests, 0 failed** (including the 6 new
-tests); doc-test suites reported zero tests. `cargo check --workspace` passed
+The full workspace test run passed **67 tests, 0 failed**: 61 baseline tests on
+`main` plus the 6 new experiment tests. The earlier figure of 70 was a counting
+error; a re-run at commit `1e4ebaa5e98af9eb020efcac122a773580ab7700` confirmed
+67 passed, 0 failed. Doc-test suites reported zero tests. `cargo check --workspace` passed
 on the installed `x86_64-unknown-linux-gnu` target. The explicit
 `cargo check -p tar-control --lib --target x86_64-unknown-linux-gnu` also
 passed. The TGM crate declares `#![no_std]` and its production source uses
@@ -71,20 +78,32 @@ check then passed. No unrelated files were formatted or changed.
 
 ## Findings and limitations
 
-No mismatch with the supplied A2 + B1 + C1 + D1 + E1 behavior was observed on
-the host. The TGM production API, enum, and implementation were not changed.
-The tests do not—and cannot through this public API—exercise a cancellation,
-retry, or recovery mechanism that does not exist; their absence was checked by
-inspection of the TGM API. Likewise, a host check does not establish an
-embedded-target build: only `x86_64-unknown-linux-gnu` was installed, so the
-configured `riscv32imc-unknown-none-elf` target was not built.
+No mismatch with the Accepted ADR-021 choices A2 + B1 + C1 + D1 + E1 was
+observed on the host. The TGM production API, enum, and implementation were not
+changed. The tests do not—and cannot through this public API—exercise a
+cancellation, retry, or recovery mechanism that does not exist; their absence
+was checked by inspection of the TGM API.
+
+The original experiment only had `x86_64-unknown-linux-gnu` installed, so the
+configured `riscv32imc-unknown-none-elf` target was not built at that time.
+Follow-up validation (2026-12-21) on the same commit
+`1e4ebaa5e98af9eb020efcac122a773580ab7700`, with the target installed, passed:
+
+- `cargo check -p tar-control --target riscv32imc-unknown-none-elf`
+- `cargo check -p tar-edge-c3 --target riscv32imc-unknown-none-elf`
+- `python scripts/check_phase2b.py`: 3/3 checks passed (Python step skipped:
+  `experiments` repo is separate).
+
+These are cross-compilation checks, not board or emulator execution. ESP-EMU at
+`http://localhost:8001/` and board COM3 were available but were not used for
+this documentation-sync change.
 
 ## Recommendation
 
-The observed host behavior is ready to support a follow-on ADR-021 decision for
-the listed lifecycle semantics, with no production fix indicated by this
-experiment. Do not treat this report as independent confirmation of the
-complete ADR because the ADR text was absent from the checkout, or as embedded
-target evidence. Review the report against the ADR itself and run the relevant
-embedded-target build before relying on platform-specific compatibility. No
-ADR status was changed.
+ADR-021 is already Accepted; no ADR status was changed by this experiment. The
+host results and the follow-up RISC-V cross-compilation checks support the
+Accepted lifecycle semantics, with no production fix indicated. This report is
+not independent confirmation of the ADR text: the ADR was absent from the
+original checkout, and the hypotheses were checked against it afterwards.
+Board/emulator execution was not part of this change; platform-specific
+compatibility beyond cross-compilation remains unverified.
