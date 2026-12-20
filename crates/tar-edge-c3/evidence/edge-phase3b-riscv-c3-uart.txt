@@ -1,0 +1,48 @@
+ESP-EMU v1.5.0 (http://localhost:8001), chip esp32c3, firmware tar-edge-c3-merged.bin (4194304 bytes)
+Captured 2026-12-21 during Phase 3B RISC-V target validation.
+Build: cargo build --release -p tar-edge-c3 --bin tar-edge-c3 --features firmware --target riscv32imc-unknown-none-elf
+ELF: target/riscv32imc-unknown-none-elf/release/tar-edge-c3 (225780 bytes)
+Image: espflash save-image --merge --chip esp32c3 --flash-size 4mb (4194304 bytes)
+Commit validated: 1e4ebaa5e98af9eb020efcac122a773580ab7700 (tar-runtime branch fase-3b-tgm-design)
+
+NOTE: The emulator tab retained RTC state, so this run boots through the
+RTC-wake path (rtc_marker=0x54415245, wake_cause_timer=true), not the
+POWERON cold-boot path. The cold-boot TRS/TCMP trace is in edge-trace-full.txt
+(captured 2026-12-20). This run proves the RISC-V firmware image executes on
+the emulated ESP32-C3 and reaches the deep-sleep wake branch.
+
+--- boot (RTC wake) ---
+I (7) boot: ESP-IDF v6.1-829-g9a97f6c54ec 2nd stage bootloader
+I (7) boot: chip revision: v0.3
+I (7) boot.esp32c3: SPI Speed      : 40MHz
+I (7) boot.esp32c3: SPI Mode       : SLOW READ
+I (7) boot.esp32c3: SPI Flash Size : 4MB
+I (7) boot: Partition Table:
+I (7) boot: ## Label            Usage          Type ST Offset   Length
+I (7) boot:  0              nvs        WiFi data 01 02 00009000 00006000
+I (7) boot:  1         phy_init          RF data 01 01 0000f000 00001000
+I (7) boot:  2          factory      factory app 00 00 00010000 003f0000
+I (7) esp_image: segment 0: paddr=00010020 vaddr=3c000020 size=03308h ( 13064) map
+I (7) esp_image: segment 1: paddr=00013330 vaddr=3fc81330 size=002e0h (   736) load
+I (8) esp_image: segment 2: paddr=00013618 vaddr=40380000 size=0132ch (  4908) load
+I (9) esp_image: segment 3: paddr=0001494c vaddr=00000000 size=0b6cch ( 46796)
+I (12) esp_image: segment 4: paddr=00020020 vaddr=42010020 size=090f8h ( 37112) map
+I (15) boot: Loaded app from partition at offset 0x10000
+TAR-EDGE-C3 Phase 2B edge profile A
+boot: rtc_ms=1535 wake_cause_timer=true wake_cause_empty=false rtc_marker=0x54415245
+wake: RTC timer (SleepUntil due) wake_at_utc_ms=1700000002000 -> state recovered after deep sleep
+TAR-EDGE-C3 wake trace complete
+TAR-EDGE-C3 wake heartbeat 1/25
+...
+TAR-EDGE-C3 wake heartbeat 25/25
+TAR-EDGE-C3 idle after wake (heartbeat stopped)
+
+--- runtime stats observed ---
+status: Running, Core 0 pc 0x420127ce (RV32IMAC)
+MIPS: 19.4-26.3 peak ~50, UART 4.9-10.2 KiB, emulated time ~0.8-2.5 s
+
+--- COM3 (physical ESP32-C3) ---
+Opening COM3 at 115200 baud produced USB_UART_CHIP_RESET and the port
+re-enumerated (USB Serial Device COM3, status OK); no new trace captured.
+Consistent with README note: opening COM3 resets the board, so only cold-boot
+output is available from the existing com3-serial.txt evidence (2026-12-20).
