@@ -23,7 +23,7 @@ Workspace Rust untuk implementasi **TAR-0** (*Tiny Agent Runtime*) dan edge AI F
 Toolchain yang diuji: `rustc`/`cargo 1.100.1`, target `riscv32imc-unknown-none-elf` (untuk cek library MCU), Python 3 untuk skrip cek. Dependensi firmware dipin di `Cargo.toml`: `esp-hal =1.2.3` (`1.3.0` gagal linker saat pengujian), `esp-println 0.18.0`, `esp-backtrace 0.20.0`, `esp-bootloader-esp-idf 0.6.0`.
 
 ```powershell
-# Semua tes host (59 tes)
+# Semua tes host (61 tes)
 cargo test --workspace
 
 # Kontrol inti Fase 3 saja (25 tes)
@@ -50,7 +50,7 @@ Build firmware ESP32-C3 dan perintah flash ada di [README `crates/tar-edge-c3`](
 
 ## Hasil Verifikasi (2026-12-20)
 
-- `cargo test --workspace`: **59 tes lulus**, 0 gagal (34 Fase 2B + 25 `tar-control`: 8 TCK, 7 TGM, 3 TMR, 4 plane, 3 properti).
+- `cargo test --workspace`: **61 tes lulus**, 0 gagal (34 Fase 2B + 27 `tar-control`: 9 TCK, 7 TGM, 3 TMR, 5 plane, 3 properti).
 - `cargo check -p tar-control --target riscv32imc-unknown-none-elf`: lulus.
 - `cargo check -p tar-edge-c3 --target riscv32imc-unknown-none-elf`: lulus.
 - `python scripts/check_phase2b.py`: **3/3 lulus** di repo ini (langkah `tnr/tnm experiments` ditandai `[skip]` karena repo `experiments` terpisah); di monorepo kerja lengkap 4/4.
