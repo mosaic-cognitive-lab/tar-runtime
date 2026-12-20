@@ -91,19 +91,34 @@ Follow-up validation (2026-12-21) on the same commit
 
 - `cargo check -p tar-control --target riscv32imc-unknown-none-elf`
 - `cargo check -p tar-edge-c3 --target riscv32imc-unknown-none-elf`
+- `cargo build --release -p tar-edge-c3 --bin tar-edge-c3 --features firmware
+  --target riscv32imc-unknown-none-elf` (ELF 225,780 bytes), then
+  `espflash save-image --merge --chip esp32c3 --flash-size 4mb` (merged image
+  4,194,304 bytes).
 - `python scripts/check_phase2b.py`: 3/3 checks passed (Python step skipped:
   `experiments` repo is separate).
 
-These are cross-compilation checks, not board or emulator execution. ESP-EMU at
-`http://localhost:8001/` and board COM3 were available but were not used for
-this documentation-sync change.
+The merged firmware image was loaded into ESP-EMU v1.5.0 at
+`http://localhost:8001/` with chip `esp32c3`. The RISC-V firmware booted and
+produced UART output. The emulator tab retained RTC state, so this run entered
+the deep-sleep wake branch (`rtc_marker=0x54415245`,
+`wake_cause_timer=true`, `wake_at_utc_ms=1700000002000`) with 25 wake
+heartbeats — not the POWERON cold-boot alert trace; that earlier trace is in
+`crates/tar-edge-c3/evidence/edge-trace-full.txt`. Raw UART and a screenshot
+are in `crates/tar-edge-c3/evidence/edge-phase3b-riscv-c3-uart.txt` and
+`edge-phase3b-riscv-c3.png`. This is emulator execution of the RISC-V image,
+not a physical-board run.
+
+COM3 (physical ESP32-C3) was available, but opening the port at 115200 baud
+sent `USB_UART_CHIP_RESET` and the port re-enumerated, so no new board trace
+was captured; the existing `com3-serial.txt` evidence remains the board record.
 
 ## Recommendation
 
 ADR-021 is already Accepted; no ADR status was changed by this experiment. The
-host results and the follow-up RISC-V cross-compilation checks support the
-Accepted lifecycle semantics, with no production fix indicated. This report is
-not independent confirmation of the ADR text: the ADR was absent from the
-original checkout, and the hypotheses were checked against it afterwards.
-Board/emulator execution was not part of this change; platform-specific
-compatibility beyond cross-compilation remains unverified.
+host results, the follow-up RISC-V cross-compilation checks, and the emulator
+run of the built RISC-V firmware support the Accepted lifecycle semantics, with
+no production fix indicated. This report is not independent confirmation of the
+ADR text: the ADR was absent from the original checkout, and the hypotheses were
+checked against it afterwards. Emulator execution covered the RTC-wake branch;
+POWERON cold boot and physical-board execution were not re-run in this change.
