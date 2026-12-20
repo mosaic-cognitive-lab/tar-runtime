@@ -122,11 +122,22 @@ present again at 03:27:09.641 (1.886 s), evidencing the RTC-timer wake. Raw
 evidence: `crates/tar-edge-c3/evidence/edge-phase3b-hw-c3-com3.txt`,
 `-monitor.log`, `-pnp.log`.
 
-Earlier in this change, merely opening COM3 at 115200 baud sent
-`USB_UART_CHIP_RESET` and re-enumerated the port, so the post-wake UART line
-was not captured on hardware; the RTC-wake UART branch remains evidenced by
-the emulator only. Emulator execution alone is not hardware verification; the
-HARDWARE VERIFIED claim above rests on the physical board run.
+The RTC-wake branch was subsequently promoted from inferred to **directly
+verified** on hardware. A repeatable check, `scripts/verify_com3_wake.py`,
+opens COM3 with Win32 `CreateFile` and `DTR_CONTROL_DISABLE` /
+`RTS_CONTROL_DISABLE` (no control-line transition on open), reads through the
+deep-sleep USB drop, and reopens when the port re-enumerates. The board UART
+then printed `TAR-EDGE-C3 wake heartbeat 1/25` through `25/25` and
+`TAR-EDGE-C3 idle after wake (heartbeat stopped)` — direct proof that the
+firmware executed the RTC-wake branch. Result: PASS (heartbeat, heartbeat_25,
+idle_after_wake, usb_reopened). Raw evidence:
+`crates/tar-edge-c3/evidence/edge-phase3b-hw-c3-wake-uart.txt`.
+
+The early `wake: RTC timer ...` line (printed before USB re-enumeration) was
+not captured; the wake proof rests on the post-wake heartbeat sequence,
+which the firmware deliberately emits for this purpose. Emulator execution
+alone is not hardware verification; the HARDWARE VERIFIED claim rests on the
+physical board runs.
 
 ## Recommendation
 
@@ -136,6 +147,6 @@ and the physical-board run on COM3 support the Accepted lifecycle semantics,
 with no production fix indicated. This report is not independent confirmation
 of the ADR text: the ADR was absent from the original checkout, and the
 hypotheses were checked against it afterwards. Hardware verification is now
-backed by the COM3 run (cold boot, 2 TCMP alerts, SleepUntil, RTC wake via USB
-PnP); the emulator covered the RTC-wake UART branch that the board could not
-re-capture.
+backed by the COM3 runs (cold boot, 2 TCMP alerts, SleepUntil, RTC wake via USB
+PnP, and directly verified post-wake UART heartbeats); the emulator covered
+the RTC-wake branch as a cross-check.
