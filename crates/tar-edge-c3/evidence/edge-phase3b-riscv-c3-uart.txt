@@ -44,5 +44,7 @@ MIPS: 19.4-26.3 peak ~50, UART 4.9-10.2 KiB, emulated time ~0.8-2.5 s
 --- COM3 (physical ESP32-C3) ---
 Opening COM3 at 115200 baud produced USB_UART_CHIP_RESET and the port
 re-enumerated (USB Serial Device COM3, status OK); no new trace captured.
-Consistent with README note: opening COM3 resets the board, so only cold-boot
-output is available from the existing com3-serial.txt evidence (2026-12-20).
+No espflash flash was run to COM3 in this change. This file is EMULATOR
+evidence only and is NOT hardware verification of ESP32-C3. Physical testing
+(flash + board UART + deep-sleep cycle) is a separate, unfinished task. The
+earlier com3-serial.txt (2026-12-20) remains the board record.
