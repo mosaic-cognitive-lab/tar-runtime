@@ -10,7 +10,10 @@ fn create_and_get_goals() {
     assert_eq!(child, GoalId(2));
     assert_eq!(goals.get(root).unwrap().parent, None);
     assert_eq!(goals.get(child).unwrap().parent, Some(root));
-    assert_eq!(goals.create_goal(1).unwrap_err(), TarError::CapacityExceeded);
+    assert_eq!(
+        goals.create_goal(1).unwrap_err(),
+        TarError::CapacityExceeded
+    );
     assert_eq!(goals.get(GoalId(9)), None);
 }
 
@@ -69,7 +72,10 @@ fn progress_bounds_and_terminal_rejection() {
         TarError::InvalidInput
     );
     assert_eq!(goals.start(goal).unwrap_err(), TarError::InvalidInput);
-    assert_eq!(goals.set_priority(goal, 3).unwrap_err(), TarError::InvalidInput);
+    assert_eq!(
+        goals.set_priority(goal, 3).unwrap_err(),
+        TarError::InvalidInput
+    );
     assert_eq!(goals.fail(goal).unwrap_err(), TarError::InvalidInput);
 }
 

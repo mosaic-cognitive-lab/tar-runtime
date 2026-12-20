@@ -178,11 +178,9 @@ impl<const MAX_GOALS: usize> GoalManager<MAX_GOALS> {
     }
 
     fn slot_mut(&mut self, id: GoalId) -> Result<&mut GoalRecord, TarError> {
-        for slot in &mut self.goals {
-            if let Some(record) = slot {
-                if record.id == id {
-                    return Ok(record);
-                }
+        for record in self.goals.iter_mut().flatten() {
+            if record.id == id {
+                return Ok(record);
             }
         }
         Err(TarError::NotFound)

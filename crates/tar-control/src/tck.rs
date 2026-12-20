@@ -80,6 +80,11 @@ impl<const MAX_RULES: usize> Policy<MAX_RULES> {
     pub const fn len(&self) -> usize {
         self.len
     }
+
+    /// Apakah policy tidak punya aturan (selalu deny).
+    pub const fn is_empty(&self) -> bool {
+        self.len == 0
+    }
 }
 
 /// Status lifecycle modul kognitif.
@@ -137,37 +142,41 @@ impl<const MAX_MODULES: usize> ModuleRegistry<MAX_MODULES> {
 
     /// Mengubah state lifecycle dengan transisi yang eksplisit.
     pub fn set_state(&mut self, module: ModuleId, next: ModuleState) -> Result<(), TarError> {
-        for slot in &mut self.entries {
-            if let Some(entry) = slot {
-                if entry.module == module {
-                    if entry.state != next && !can_transition(entry.state, next) {
-                        return Err(TarError::InvalidInput);
-                    }
-                    entry.state = next;
-                    return Ok(());
+        for entry in self.entries.iter_mut().flatten() {
+            if entry.module == module {
+                if entry.state != next && !can_transition(entry.state, next) {
+                    return Err(TarError::InvalidInput);
                 }
+                entry.state = next;
+                return Ok(());
             }
         }
         Err(TarError::NotFound)
     }
 
-    /// Modul `Enabled` pertama pada jalur ini, atau error yang membedakan
-    /// "tidak ada kandidat" dari "ada tetapi tidak tersedia".
+    /// Modul `Enabled` dengan `ModuleId` terkecil pada jalur ini, atau error
+    /// yang membedakan "tidak ada kandidat" dari "ada tetapi tidak tersedia".
     pub fn route(&self, path: CognitivePath) -> Result<ModuleEntry, TarError> {
         let mut matched = false;
+        let mut best: Option<ModuleEntry> = None;
         for entry in self.entries.iter().flatten() {
             if entry.path != path {
                 continue;
             }
             matched = true;
-            if entry.state == ModuleState::Enabled {
-                return Ok(*entry);
+            if entry.state != ModuleState::Enabled {
+                continue;
             }
+            best = Some(match best {
+                None => *entry,
+                Some(current) if entry.module.0 < current.module.0 => *entry,
+                Some(current) => current,
+            });
         }
-        if matched {
-            Err(TarError::Unavailable)
-        } else {
-            Err(TarError::NotFound)
+        match best {
+            Some(entry) => Ok(entry),
+            None if matched => Err(TarError::Unavailable),
+            None => Err(TarError::NotFound),
         }
     }
 }

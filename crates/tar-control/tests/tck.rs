@@ -104,23 +104,38 @@ fn registry_lifecycle_transitions_are_explicit() {
     registry
         .register(entry(1, CognitivePath::Fast, ModuleState::Enabled))
         .unwrap();
-    assert_eq!(registry.set_state(ModuleId(1), ModuleState::Enabled), Ok(()));
-    assert_eq!(registry.set_state(ModuleId(1), ModuleState::Disabled), Ok(()));
+    assert_eq!(
+        registry.set_state(ModuleId(1), ModuleState::Enabled),
+        Ok(())
+    );
+    assert_eq!(
+        registry.set_state(ModuleId(1), ModuleState::Disabled),
+        Ok(())
+    );
     assert_eq!(
         registry
             .set_state(ModuleId(1), ModuleState::Faulted)
             .unwrap_err(),
         TarError::InvalidInput
     );
-    assert_eq!(registry.set_state(ModuleId(1), ModuleState::Enabled), Ok(()));
-    assert_eq!(registry.set_state(ModuleId(1), ModuleState::Faulted), Ok(()));
+    assert_eq!(
+        registry.set_state(ModuleId(1), ModuleState::Enabled),
+        Ok(())
+    );
+    assert_eq!(
+        registry.set_state(ModuleId(1), ModuleState::Faulted),
+        Ok(())
+    );
     assert_eq!(
         registry
             .set_state(ModuleId(1), ModuleState::Enabled)
             .unwrap_err(),
         TarError::InvalidInput
     );
-    assert_eq!(registry.set_state(ModuleId(1), ModuleState::Disabled), Ok(()));
+    assert_eq!(
+        registry.set_state(ModuleId(1), ModuleState::Disabled),
+        Ok(())
+    );
     assert_eq!(
         registry
             .set_state(ModuleId(9), ModuleState::Enabled)
@@ -130,7 +145,7 @@ fn registry_lifecycle_transitions_are_explicit() {
 }
 
 #[test]
-fn registry_route_returns_first_enabled_module() {
+fn registry_route_reports_enabled_unavailable_and_not_found() {
     let mut registry = ModuleRegistry::<3>::new();
     registry
         .register(entry(2, CognitivePath::Fast, ModuleState::Disabled))
@@ -145,7 +160,9 @@ fn registry_route_returns_first_enabled_module() {
         registry.route(CognitivePath::Fast).unwrap().module,
         ModuleId(1)
     );
-    registry.set_state(ModuleId(1), ModuleState::Disabled).unwrap();
+    registry
+        .set_state(ModuleId(1), ModuleState::Disabled)
+        .unwrap();
     assert_eq!(
         registry.route(CognitivePath::Fast).unwrap_err(),
         TarError::Unavailable
@@ -153,5 +170,22 @@ fn registry_route_returns_first_enabled_module() {
     assert_eq!(
         registry.route(CognitivePath::Deliberative).unwrap_err(),
         TarError::NotFound
+    );
+}
+
+#[test]
+fn registry_route_tie_breaks_by_lowest_module_id() {
+    let mut registry = ModuleRegistry::<2>::new();
+    // Didaftarkan terbalik: modul 2 dulu, lalu modul 1.
+    // Tie-break harus ModuleId terkecil (1), bukan urutan registrasi (2).
+    registry
+        .register(entry(2, CognitivePath::Fast, ModuleState::Enabled))
+        .unwrap();
+    registry
+        .register(entry(1, CognitivePath::Fast, ModuleState::Enabled))
+        .unwrap();
+    assert_eq!(
+        registry.route(CognitivePath::Fast).unwrap().module,
+        ModuleId(1)
     );
 }

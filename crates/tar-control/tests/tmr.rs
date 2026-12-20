@@ -48,21 +48,36 @@ fn select_prefers_smallest_memory_then_latency_then_model_id() {
         .unwrap();
     assert_eq!(
         catalog
-            .select(CognitivePath::Fast, CapabilityId(10), ModuleId(1), budget(200, 50))
+            .select(
+                CognitivePath::Fast,
+                CapabilityId(10),
+                ModuleId(1),
+                budget(200, 50)
+            )
             .unwrap()
             .model,
         ModelId(4)
     );
     assert_eq!(
         catalog
-            .select(CognitivePath::Fast, CapabilityId(10), ModuleId(1), budget(200, 9))
+            .select(
+                CognitivePath::Fast,
+                CapabilityId(10),
+                ModuleId(1),
+                budget(200, 9)
+            )
             .unwrap()
             .model,
         ModelId(1)
     );
     assert_eq!(
         catalog
-            .select(CognitivePath::Fast, CapabilityId(10), ModuleId(1), budget(60, 10))
+            .select(
+                CognitivePath::Fast,
+                CapabilityId(10),
+                ModuleId(1),
+                budget(60, 10)
+            )
             .unwrap_err(),
         TarError::BudgetExceeded
     );
@@ -73,7 +88,12 @@ fn select_distinguishes_not_found_unavailable_budget() {
     let mut catalog = ModelCatalog::<2>::new();
     assert_eq!(
         catalog
-            .select(CognitivePath::Fast, CapabilityId(10), ModuleId(1), budget(1, 1))
+            .select(
+                CognitivePath::Fast,
+                CapabilityId(10),
+                ModuleId(1),
+                budget(1, 1)
+            )
             .unwrap_err(),
         TarError::NotFound
     );
@@ -82,26 +102,46 @@ fn select_distinguishes_not_found_unavailable_budget() {
         .unwrap();
     assert_eq!(
         catalog
-            .select(CognitivePath::Fast, CapabilityId(10), ModuleId(1), budget(1000, 1000))
+            .select(
+                CognitivePath::Fast,
+                CapabilityId(10),
+                ModuleId(1),
+                budget(1000, 1000)
+            )
             .unwrap_err(),
         TarError::Unavailable
     );
     catalog.set_available(ModelId(1), true).unwrap();
     assert_eq!(
         catalog
-            .select(CognitivePath::Fast, CapabilityId(10), ModuleId(1), budget(10, 10))
+            .select(
+                CognitivePath::Fast,
+                CapabilityId(10),
+                ModuleId(1),
+                budget(10, 10)
+            )
             .unwrap_err(),
         TarError::BudgetExceeded
     );
     assert_eq!(
         catalog
-            .select(CognitivePath::Predictive, CapabilityId(10), ModuleId(1), budget(10, 10))
+            .select(
+                CognitivePath::Predictive,
+                CapabilityId(10),
+                ModuleId(1),
+                budget(10, 10)
+            )
             .unwrap_err(),
         TarError::NotFound
     );
     assert_eq!(
         catalog
-            .select(CognitivePath::Fast, CapabilityId(10), ModuleId(2), budget(10, 10))
+            .select(
+                CognitivePath::Fast,
+                CapabilityId(10),
+                ModuleId(2),
+                budget(10, 10)
+            )
             .unwrap_err(),
         TarError::NotFound
     );
@@ -136,8 +176,13 @@ fn register_rejects_duplicate_and_overflow() {
         TarError::CapacityExceeded
     );
     assert_eq!(
-        zero.select(CognitivePath::Fast, CapabilityId(10), ModuleId(1), budget(1, 1))
-            .unwrap_err(),
+        zero.select(
+            CognitivePath::Fast,
+            CapabilityId(10),
+            ModuleId(1),
+            budget(1, 1)
+        )
+        .unwrap_err(),
         TarError::NotFound
     );
 }

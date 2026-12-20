@@ -62,9 +62,21 @@ fn policy() -> Policy<1> {
 fn routes_each_hint_to_its_mock_module() {
     let mut plane = ControlPlane::<1, 3, 2, 3>::new(policy());
     let mocks = [
-        MockModule { id: 1, path: CognitivePath::Fast, node: 11 },
-        MockModule { id: 2, path: CognitivePath::Predictive, node: 12 },
-        MockModule { id: 3, path: CognitivePath::Deliberative, node: 13 },
+        MockModule {
+            id: 1,
+            path: CognitivePath::Fast,
+            node: 11,
+        },
+        MockModule {
+            id: 2,
+            path: CognitivePath::Predictive,
+            node: 12,
+        },
+        MockModule {
+            id: 3,
+            path: CognitivePath::Deliberative,
+            node: 13,
+        },
     ];
     for (mock, model) in mocks.iter().zip([1u16, 2, 3]) {
         plane
@@ -110,7 +122,14 @@ fn disabled_module_and_invalid_goal_are_reported() {
     let mut plane = ControlPlane::<1, 1, 1, 1>::new(policy());
     plane
         .modules_mut()
-        .register(MockModule { id: 1, path: CognitivePath::Fast, node: 11 }.entry(ModuleState::Enabled))
+        .register(
+            MockModule {
+                id: 1,
+                path: CognitivePath::Fast,
+                node: 11,
+            }
+            .entry(ModuleState::Enabled),
+        )
         .unwrap();
     plane
         .models_mut()
@@ -126,7 +145,11 @@ fn disabled_module_and_invalid_goal_are_reported() {
     );
     assert_eq!(
         plane
-            .route(request(1, 10, RouteHint::Routine), budget(), Some(GoalId(9)))
+            .route(
+                request(1, 10, RouteHint::Routine),
+                budget(),
+                Some(GoalId(9))
+            )
             .unwrap_err(),
         TarError::NotFound
     );
@@ -153,12 +176,61 @@ fn missing_module_or_model_is_not_found() {
     );
     plane
         .modules_mut()
-        .register(MockModule { id: 1, path: CognitivePath::Fast, node: 11 }.entry(ModuleState::Enabled))
+        .register(
+            MockModule {
+                id: 1,
+                path: CognitivePath::Fast,
+                node: 11,
+            }
+            .entry(ModuleState::Enabled),
+        )
         .unwrap();
     assert_eq!(
         plane
             .route(request(1, 10, RouteHint::Routine), budget(), None)
             .unwrap_err(),
         TarError::NotFound
+    );
+}
+
+#[test]
+fn budget_exceeded_and_goal_precedence_are_reported() {
+    let mut plane = ControlPlane::<1, 1, 1, 1>::new(policy());
+    plane
+        .modules_mut()
+        .register(
+            MockModule {
+                id: 1,
+                path: CognitivePath::Fast,
+                node: 11,
+            }
+            .entry(ModuleState::Enabled),
+        )
+        .unwrap();
+    plane
+        .models_mut()
+        .register(Specialist {
+            needs: ResourceRequirement {
+                memory_bytes: 200,
+                latency_ms: 10,
+            },
+            ..specialist(1, 1, CognitivePath::Fast, 10)
+        })
+        .unwrap();
+    assert_eq!(
+        plane
+            .route(request(1, 10, RouteHint::Routine), budget(), None)
+            .unwrap_err(),
+        TarError::BudgetExceeded
+    );
+
+    let goal = plane.goals_mut().create_goal(0).unwrap();
+    plane.goals_mut().fail(goal).unwrap();
+    // Goal terminal dicek sebelum policy: agen 9 tidak diizinkan, error tetap InvalidInput.
+    assert_eq!(
+        plane
+            .route(request(9, 99, RouteHint::Routine), budget(), Some(goal))
+            .unwrap_err(),
+        TarError::InvalidInput
     );
 }

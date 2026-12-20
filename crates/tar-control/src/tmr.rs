@@ -61,12 +61,10 @@ impl<const MAX_MODELS: usize> ModelCatalog<MAX_MODELS> {
 
     /// Menandai model tersedia atau tidak.
     pub fn set_available(&mut self, model: ModelId, available: bool) -> Result<(), TarError> {
-        for slot in &mut self.entries {
-            if let Some(entry) = slot {
-                if entry.model == model {
-                    entry.available = available;
-                    return Ok(());
-                }
+        for entry in self.entries.iter_mut().flatten() {
+            if entry.model == model {
+                entry.available = available;
+                return Ok(());
             }
         }
         Err(TarError::NotFound)
