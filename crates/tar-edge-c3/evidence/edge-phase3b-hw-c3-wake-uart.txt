@@ -1,0 +1,66 @@
+DIRECT HARDWARE VERIFICATION - ESP32-C3 RTC wake via UART (COM3)
+Generated: 2026-12-21 03:43:31
+ELF: C:\Users\BerkahGreenShop\Documents\Mosaic-Cognitive-Lab\tar-runtime\target\riscv32imc-unknown-none-elf\release\tar-edge-c3
+Method: Win32 CreateFile + DTR/RTS disabled; read through deep-sleep USB drop and re-enumeration (no open-time reset).
+Reopens after USB drop: 1
+Markers: {'heartbeat': True, 'heartbeat_25': True, 'idle_after_wake': True, 'usb_reopened': True}
+Result: PASS
+
+--- raw UART ---
+I (106) boot: Loaded app from partition at offset 0x10000
+
+TAR-EDGE-C3 Phase 2B edge profile A
+boot: rtc_ms=2312339 wake_cause_timer=false wake_cause_empty=true rtc_marker=0x00000000
+boot: cold boot (no SleepUntil marker; fresh trace)
+TRS config: threshold=3000 cd, hysteresis=200 cd, release=2800 cd
+sample[0]=2200 cd -> Normal (no alert)
+sample[1]=2850 cd -> Normal (no alert)
+sample[2]=3040 cd -> Alerted ALERT seq=1
+TCMP alert frame (88 bytes):
+54434d500103020001000000000000000000000000000000d06fe5cf8b01000001000000000000000100010001000000000000000000000000000000000000008813000001010c000100e00bb80bc80001000000c67834c1
+TCMP decode ok: kind=Event payload_type=0x0101 msg_id=1 ts_ms=1700000002000 consumed=88 crc=ok
+TCMP alert fields: sample=3040 cd threshold=3000 cd hysteresis=200 cd seq=1
+sample[3]=3500 cd -> Alerted (no alert)
+sample[4]=3400 cd -> Alerted (no alert)
+sample[5]=2900 cd -> Alerted (no alert)
+sample[6]=2810 cd -> Alerted (no alert)
+sample[7]=2600 cd -> Normal (no alert)
+sample[8]=3000 cd -> Alerted ALERT seq=2
+TCMP alert frame (88 bytes):
+54434d5001030200020000000000000000000000000000004087e5cf8b01000001000000000000000100010001000000000000000000000000000000000000008813000001010c000100b80bb80bc800020000006933af0b
+TCMP decode ok: kind=Event payload_type=0x0101 msg_id=2 ts_ms=1700000008000 consumed=88 crc=ok
+TCMP alert fields: sample=3000 cd threshold=3000 cd hysteresis=200 cd seq=2
+sample[9]=3100 cd -> Alerted (no alert)
+TRS summary: samples=10 alerts=2 final_state=Alerted
+pump: dispatches=1 timers_materialized=0 idle=true
+agent: lifecycle=Sleeping samples=1 alerts=1 state_rev=1 wake_at_utc_ms=Some(1700000002000)
+plan_sleep: DeepSleep wake_at_utc_ms=1700000002000
+SleepRequest ok: timer_id=0x4544474500000001 wake_at_utc_ms=1700000002000
+guard wake_at<=now: rejected=true
+SLEEP_UNTIL rtc_deep_sleep armed_ms=1500 marker=0x54415245 (wake via RTC timer)
+TAR-EDGE-C3TAR-EDGE-C3 wake heartbeat 2/25
+TAR-EDGE-C3 wake heartbeat 3/25
+TAR-EDGE-C3 wake heartbeat 4/25
+TAR-EDGE-C3 wake heartbeat 5/25
+TAR-EDGE-C3 wake heartbeat 6/25
+TAR-EDGE-C3 wake heartbeat 7/25
+TAR-EDGE-C3 wake heartbeat 8/25
+TAR-EDGE-C3 wake heartbeat 9/25
+TAR-EDGE-C3 wake heartbeat 10/25
+TAR-EDGE-C3 wake heartbeat 11/25
+TAR-EDGE-C3 wake heartbeat 12/25
+TAR-EDGE-C3 wake heartbeat 13/25
+TAR-EDGE-C3 wake heartbeat 14/25
+TAR-EDGE-C3 wake heartbeat 15/25
+TAR-EDGE-C3 wake heartbeat 16/25
+TAR-EDGE-C3 wake heartbeat 17/25
+TAR-EDGE-C3 wake heartbeat 18/25
+TAR-EDGE-C3 wake heartbeat 19/25
+TAR-EDGE-C3 wake heartbeat 20/25
+TAR-EDGE-C3 wake heartbeat 21/25
+TAR-EDGE-C3 wake heartbeat 22/25
+TAR-EDGE-C3 wake heartbeat 23/25
+TAR-EDGE-C3 wake heartbeat 24/25
+TAR-EDGE-C3 wake heartbeat 25/25
+TAR-EDGE-C3 idle after wake (heartbeat stopped)
+
