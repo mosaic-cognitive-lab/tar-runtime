@@ -112,6 +112,9 @@ not a physical-board run.
 COM3 (physical ESP32-C3) was available, but opening the port at 115200 baud
 sent `USB_UART_CHIP_RESET` and the port re-enumerated, so no new board trace
 was captured; the existing `com3-serial.txt` evidence remains the board record.
+No `espflash flash` to COM3 was run in this change. Emulator execution is not
+hardware verification: the ESP32-C3 board remains untested for this change, and
+physical testing (flash + board UART + deep-sleep cycle) is a separate task.
 
 ## Recommendation
 
