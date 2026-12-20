@@ -139,6 +139,22 @@ fn parent_completion_accepts_failed_children() {
     assert_eq!(goals.get(done_child).unwrap().state, GoalState::Done);
 }
 
+/// Contract 8: `add_subgoal` rejects a Done parent (terminal), just as it
+/// rejects a Failed parent. Done and Failed are both terminal.
+#[test]
+fn add_subgoal_rejects_done_parent() {
+    let mut goals = GoalManager::<3>::new();
+    let parent = goals.create_goal(0).unwrap();
+    goals.complete(parent).unwrap();
+    assert_eq!(goals.get(parent).unwrap().state, GoalState::Done);
+
+    assert_eq!(
+        goals.add_subgoal(parent, 0).unwrap_err(),
+        TarError::InvalidInput
+    );
+    assert_eq!(goals.next_ready(), None);
+}
+
 /// Contract 9: `next_ready` stays deterministic (priority descending,
 /// then smallest GoalId) after ancestor failure.
 #[test]
