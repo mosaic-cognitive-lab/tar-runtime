@@ -57,3 +57,30 @@ ts	id	event	commit	hash	note	result
 2026-12-20T14:50:28Z	liveness	sync	f3748a1	c99b4b5d4bfd492f	Re-validated in the split tar-runtime repo: cargo test -p tar-edge-c3 --test properties passes; hash re-pinned after the Phase 2B polish split.	holds
 2026-12-20T14:50:36Z	tnr-gate-invariant	retire	f3748a1		TNR code moved to the experiments repo (ADR-018); validated there by python -m unittest discover -s tnr_tnm/tests (30 pass). The covered path no longer exists in tar-runtime.	retired
 2026-12-20T14:50:36Z	tnm-decay-transition	retire	f3748a1		TNM code moved to the experiments repo (ADR-018); validated there by python -m unittest discover -s tnr_tnm/tests (30 pass). The covered path no longer exists in tar-runtime.	retired
+2026-12-20T16:40:53Z	tck-policy-default-deny	run	f220a74	dbc4363ab2669f14	exit 0, 0.2 s	holds
+2026-12-20T16:40:54Z	goal-tree-invariants	run	f220a74	be9e1672e505aa15	exit 0, 0.3 s	holds
+2026-12-20T16:40:54Z	model-selection-deterministic	run	f220a74	f905b37b7a8fe81b	exit 0, 0.2 s	holds
+2026-12-20T16:41:03Z	tck-policy-default-deny	sync	f220a74	dbc4363ab2669f14	Re-validated after the Fase 3A post-review fixes (explicit ModuleId tie-break, clippy, formatting); the property command passes at the current commit.	holds
+2026-12-20T16:41:03Z	goal-tree-invariants	sync	f220a74	be9e1672e505aa15	Re-validated after the Fase 3A post-review fixes (explicit ModuleId tie-break, clippy, formatting); the property command passes at the current commit.	holds
+2026-12-20T16:41:04Z	model-selection-deterministic	sync	f220a74	f905b37b7a8fe81b	Re-validated after the Fase 3A post-review fixes (explicit ModuleId tie-break, clippy, formatting); the property command passes at the current commit.	holds
+2026-12-20T16:41:14Z	tck-policy-default-deny	mutate	f220a74	dbc4363ab2669f14	killed 1, survived 0, invalid 0. 1 planted. Report in verify/mutation/tck-policy-default-deny.txt	killed 1 of 1
+2026-12-20T16:41:16Z	goal-tree-invariants	mutate	f220a74	be9e1672e505aa15	killed 1, survived 0, invalid 0. 1 planted. Report in verify/mutation/goal-tree-invariants.txt	killed 1 of 1
+2026-12-20T16:41:18Z	model-selection-deterministic	mutate	f220a74	f905b37b7a8fe81b	killed 1, survived 0, invalid 0. 1 planted. Report in verify/mutation/model-selection-deterministic.txt	killed 1 of 1
+2026-12-20T16:42:09Z	state	sync	004c647	c99b4b5d4bfd492f	Re-pinned after the Fase 3A review fixes; cargo test --workspace passes at this commit.	holds
+2026-12-20T16:42:10Z	transition	sync	004c647	6b91447b4b78728d	Re-pinned after the Fase 3A review fixes; cargo test --workspace passes at this commit.	holds
+2026-12-20T16:42:10Z	precondition	sync	004c647	c99b4b5d4bfd492f	Re-pinned after the Fase 3A review fixes; cargo test --workspace passes at this commit.	holds
+2026-12-20T16:42:10Z	postcondition	sync	004c647	1233d042000e40b3	Re-pinned after the Fase 3A review fixes; cargo test --workspace passes at this commit.	holds
+2026-12-20T16:42:11Z	invariant	sync	004c647	5df800b73b164fde	Re-pinned after the Fase 3A review fixes; cargo test --workspace passes at this commit.	holds
+2026-12-20T16:42:11Z	liveness	sync	004c647	c99b4b5d4bfd492f	Re-pinned after the Fase 3A review fixes; cargo test --workspace passes at this commit.	holds
+2026-12-20T16:42:11Z	tck-policy-default-deny	sync	004c647	dbc4363ab2669f14	Re-pinned after the Fase 3A review fixes; property and mutation (1/1 killed) re-run at this commit.	holds
+2026-12-20T16:42:12Z	goal-tree-invariants	sync	004c647	be9e1672e505aa15	Re-pinned after the Fase 3A review fixes; property and mutation (1/1 killed) re-run at this commit.	holds
+2026-12-20T16:42:12Z	model-selection-deterministic	sync	004c647	f905b37b7a8fe81b	Re-pinned after the Fase 3A review fixes; property and mutation (1/1 killed) re-run at this commit.	holds
+2026-12-20T16:42:31Z	state	run	004c647	c99b4b5d4bfd492f	exit 0, 0.2 s	holds
+2026-12-20T16:42:31Z	transition	run	004c647	6b91447b4b78728d	exit 0, 0.2 s	holds
+2026-12-20T16:42:32Z	precondition	run	004c647	c99b4b5d4bfd492f	exit 0, 0.2 s	holds
+2026-12-20T16:42:32Z	postcondition	run	004c647	1233d042000e40b3	exit 0, 0.2 s	holds
+2026-12-20T16:42:33Z	invariant	run	004c647	5df800b73b164fde	exit 0, 0.2 s	holds
+2026-12-20T16:42:33Z	liveness	run	004c647	c99b4b5d4bfd492f	exit 0, 0.2 s	holds
+2026-12-20T16:42:34Z	tck-policy-default-deny	run	004c647	dbc4363ab2669f14	exit 0, 0.2 s	holds
+2026-12-20T16:42:34Z	goal-tree-invariants	run	004c647	be9e1672e505aa15	exit 0, 0.4 s	holds
+2026-12-20T16:42:35Z	model-selection-deterministic	run	004c647	f905b37b7a8fe81b	exit 0, 0.2 s	holds
