@@ -28,6 +28,22 @@ Opsi opsional (A1, B2, C2, D2, E2) tidak dipilih; terminal immutable berlaku kec
 - `add_subgoal` mensyaratkan parent ada dan non-terminal; id parent < id child (acyclic).
 - `next_ready` deterministik: pilih maksimum prioritas, lalu `GoalId` terkecil; hanya goal non-terminal tanpa child non-terminal.
 
+## Acceptance criteria (terbuktikan)
+
+1. `fail(parent)` tidak mengubah state descendant: setelah `fail(parent)`, state setiap child (dan seluruh descendant) tetap sama dengan sebelum (tidak berubah menjadi `Failed`).
+2. Child dari parent yang terminal `Failed` tetap dapat `start`, `complete`, dan `next_ready` mengikuti aturan v1; tidak ada kendala dari status parent.
+3. `Failed` adalah terminal: mutasi (`start`, `set_progress`, `set_priority`, `complete`, `fail`) pada id dengan state `Failed` mengembalikan `InvalidInput`.
+4. Tidak ada operasi retry, cancel, atau recovery otomatis (API TGM tidak memiliki operasi tersebut).
+5. Invariant wajib terpenuhi (progress `0..=100` dengan `Done => progress == 100`; terminal immutable; acyclic `parent id < child id`; `next_ready` deterministik).
+
+## Rencana pengujian implementasi (EBR)
+
+- Unit tests: `cargo test -p tar-control --test tgm` (lifecycle, `next_ready`, terminal rejection) dan `cargo test -p tar-control --test properties` (`prop_goal_tree_invariants`, `prop_policy_default_deny`, `prop_model_selection_deterministic`).
+- Clean build + workspace: `cargo clean -p tar-control`, lalu `cargo test --workspace` (61 tes, 0 gagal).
+- Target MCU: `cargo check -p tar-control --target riscv32imc-unknown-none-elf`.
+- Lint/format: `cargo fmt -p tar-control -- --check`; `cargo clippy -p tar-control --all-targets` (tanpa warning tar-control).
+- Ledger: `100x verify status --root .` (exit 0; 9 holds + 8 waived; mutasi 1/1 tertangkap per aturan tar-control).
+
 ## Bukti (pengujian yang mengunci perilaku ini)
 
 - `crates/tar-control/tests/tgm.rs`
