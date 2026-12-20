@@ -1199,6 +1199,13 @@ dependencies = [
 ]
 
 [[package]]
+name = "tar-control"
+version = "0.1.0"
+dependencies = [
+ "tar-core",
+]
+
+[[package]]
 name = "tar-core"
 version = "0.1.0"
 
