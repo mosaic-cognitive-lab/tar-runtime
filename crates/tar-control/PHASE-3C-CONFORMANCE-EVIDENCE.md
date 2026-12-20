@@ -8,7 +8,7 @@
 | Item | Value |
 |---|---|
 | Repo | `mosaic-cognitive-lab/tar-runtime` |
-| Branch | `main` |
+| Branch | `phase-3c-tgm-conformance` (submission; target `main` via PR #1) |
 | Source commit before tests | `161746610c0d098b3f56bc5e5f68e10896af80ff` (clean tree; production TGM conformant, no diff) |
 | Test commit | `a377b4e` — `test: add permanent production conformance tests for ADR-021 TGM contract` |
 | Guidance | `mosaic-cognitive-lab/ecosystem/docs/PHASE-3C-TGM-PRODUCTION.md` @ `4718b984d7b12c8f2f6b2cc562be460970961ad5` |
