@@ -2,6 +2,8 @@
 
 Ledger 100x untuk properti Rust di repo ini. Ringkasan: **9 aturan `holds`**, **2 aturan retired**, dan **8 file waived** (lihat `ledger.tsv` dan `history.tsv`).
 
+Jalankan dari root repo: `100x verify status --root .` - flag `--root .` diperlukan bila folder induk punya marker `.100x`, agar CLI membaca ledger repo ini dan bukan ledger kosong di folder induk.
+
 ## Aturan `holds`
 
 - 6 properti exhaustive Rust Fase 2B di `crates/tar-edge-c3`: `state`, `transition`, `precondition`, `postcondition`, `invariant`, `liveness`.

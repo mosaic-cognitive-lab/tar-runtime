@@ -39,6 +39,9 @@ cargo run -q -p tar-edge-c3 --example edge_demo
 # Cek cepat Fase 2B (3/3 di repo ini; langkah Python di-skip bila experiments tidak ada)
 python scripts/check_phase2b.py
 
+# Ledger properti (--root . agar tidak tertutup marker .100x folder induk)
+100x verify status --root .
+
 # Render ulang demo.html dari stdout nyata
 python scripts/render_demo.py
 ```
