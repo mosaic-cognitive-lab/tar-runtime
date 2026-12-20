@@ -109,19 +109,33 @@ are in `crates/tar-edge-c3/evidence/edge-phase3b-riscv-c3-uart.txt` and
 `edge-phase3b-riscv-c3.png`. This is emulator execution of the RISC-V image,
 not a physical-board run.
 
-COM3 (physical ESP32-C3) was available, but opening the port at 115200 baud
-sent `USB_UART_CHIP_RESET` and the port re-enumerated, so no new board trace
-was captured; the existing `com3-serial.txt` evidence remains the board record.
-No `espflash flash` to COM3 was run in this change. Emulator execution is not
-hardware verification: the ESP32-C3 board remains untested for this change, and
-physical testing (flash + board UART + deep-sleep cycle) is a separate task.
+Hardware verification on COM3 was subsequently completed (2026-12-21). The
+same RV32IMC ELF (SHA256
+`50FA8F960DA094139A9AE83E8EB25DA11528C0E424912E80ED3594C5333A70CF`) was
+flashed with `espflash flash --port COM3 --chip esp32c3 --non-interactive
+--monitor` ("Flashing has completed!", espflash 4.7.0). The board reported
+chip `esp32c3` rev v0.4, 4 MB flash, MAC `9c:13:9e:74:89:cc`. Hardware UART
+captured a cold boot with the 2 TCMP alert frames (88 bytes, CRC ok) and
+`SLEEP_UNTIL rtc_deep_sleep armed_ms=1500 marker=0x54415245`. Polling USB PnP
+without opening the port showed COM3 present -> absent at 03:27:07.755 ->
+present again at 03:27:09.641 (1.886 s), evidencing the RTC-timer wake. Raw
+evidence: `crates/tar-edge-c3/evidence/edge-phase3b-hw-c3-com3.txt`,
+`-monitor.log`, `-pnp.log`.
+
+Earlier in this change, merely opening COM3 at 115200 baud sent
+`USB_UART_CHIP_RESET` and re-enumerated the port, so the post-wake UART line
+was not captured on hardware; the RTC-wake UART branch remains evidenced by
+the emulator only. Emulator execution alone is not hardware verification; the
+HARDWARE VERIFIED claim above rests on the physical board run.
 
 ## Recommendation
 
 ADR-021 is already Accepted; no ADR status was changed by this experiment. The
-host results, the follow-up RISC-V cross-compilation checks, and the emulator
-run of the built RISC-V firmware support the Accepted lifecycle semantics, with
-no production fix indicated. This report is not independent confirmation of the
-ADR text: the ADR was absent from the original checkout, and the hypotheses were
-checked against it afterwards. Emulator execution covered the RTC-wake branch;
-POWERON cold boot and physical-board execution were not re-run in this change.
+host results, the follow-up RISC-V cross-compilation checks, the emulator run,
+and the physical-board run on COM3 support the Accepted lifecycle semantics,
+with no production fix indicated. This report is not independent confirmation
+of the ADR text: the ADR was absent from the original checkout, and the
+hypotheses were checked against it afterwards. Hardware verification is now
+backed by the COM3 run (cold boot, 2 TCMP alerts, SleepUntil, RTC wake via USB
+PnP); the emulator covered the RTC-wake UART branch that the board could not
+re-capture.
