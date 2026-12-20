@@ -1,0 +1,8 @@
+[
+  {
+    "file": "crates/tar-control/src/tmr.rs",
+    "find": "Some(current) if rank(entry) < rank(&current) => *entry,",
+    "replace": "Some(current) if rank(entry) > rank(&current) => *entry,",
+    "why": "selection keeps the worst candidate instead of the best"
+  }
+]

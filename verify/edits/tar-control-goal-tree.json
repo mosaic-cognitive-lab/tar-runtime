@@ -1,0 +1,8 @@
+[
+  {
+    "file": "crates/tar-control/src/tgm.rs",
+    "find": "if self.has_active_child(id) {",
+    "replace": "if false {",
+    "why": "complete no longer rejects a parent with an active child"
+  }
+]

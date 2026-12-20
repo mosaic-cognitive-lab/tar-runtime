@@ -1,0 +1,30 @@
+# made by 100x verify mutate
+# command: cargo test -p tar-control --test properties prop_policy_default_deny -- --exact
+# defect: crates/tar-control/src/tck.rs:76 edit: policy matches on either field instead of both
+# exit: 101
+# digest: 0770ded1fdb42625
+FAIL  tck-policy-default-deny. a planted defect made the check fail at crates/tar-control/src/tck.rs:76: edit: policy matches on either field instead of both (exit 101)
+Compiling tar-control v0.1.0 (<project>\crates\tar-control)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.76s
+     Running tests\properties.rs (D:\CARGO_BUILD\debug\build\tar-control/05b8f4c92a2c2510\out\properties-05b8f4c92a2c2510.exe)
+
+running 1 test
+test prop_policy_default_deny ... FAILED
+
+failures:
+
+---- prop_policy_default_deny stdout ----
+
+thread 'prop_policy_default_deny' (12196) panicked at crates\tar-control\tests\properties.rs:45:21:
+assertion `left == right` failed: rules [PolicyRule { agent: AgentId(1), capability: CapabilityId(10) }] query AgentId(1) CapabilityId(20)
+  left: true
+ right: false
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+
+failures:
+    prop_policy_default_deny
+
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 2 filtered out; finished in 0.00s
+
+error: test failed, to rerun pass `-p tar-control --test properties`

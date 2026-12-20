@@ -1,5 +1,5 @@
 [workspace]
-members = ["crates/tar-core", "crates/tar-wire", "crates/tar-store-host", "crates/tar-edge-c3"]
+members = ["crates/tar-core", "crates/tar-wire", "crates/tar-store-host", "crates/tar-edge-c3", "crates/tar-control"]
 resolver = "2"
 
 [profile.release]

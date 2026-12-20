@@ -1,0 +1,8 @@
+[
+  {
+    "file": "crates/tar-control/src/tck.rs",
+    "find": "r.agent == agent && r.capability == capability",
+    "replace": "r.agent == agent || r.capability == capability",
+    "why": "policy matches on either field instead of both"
+  }
+]

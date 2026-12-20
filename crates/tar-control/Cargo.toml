@@ -1,0 +1,9 @@
+[package]
+name = "tar-control"
+version = "0.1.0"
+edition = "2021"
+description = "Tiny control plane for TAR-0: TCK policy and module registry, TGM goal manager, TMR model catalog"
+license = "MIT OR Apache-2.0"
+
+[dependencies]
+tar-core = { path = "../tar-core" }

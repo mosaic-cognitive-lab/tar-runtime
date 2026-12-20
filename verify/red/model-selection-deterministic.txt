@@ -1,0 +1,30 @@
+# made by 100x verify mutate
+# command: cargo test -p tar-control --test properties prop_model_selection_deterministic -- --exact
+# defect: crates/tar-control/src/tmr.rs:110 edit: selection keeps the worst candidate instead of the best
+# exit: 101
+# digest: f20709d38fb2859a
+FAIL  model-selection-deterministic. a planted defect made the check fail at crates/tar-control/src/tmr.rs:110: edit: selection keeps the worst candidate instead of the best (exit 101)
+Compiling tar-control v0.1.0 (<project>\crates\tar-control)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.74s
+     Running tests\properties.rs (D:\CARGO_BUILD\debug\build\tar-control/05b8f4c92a2c2510\out\properties-05b8f4c92a2c2510.exe)
+
+running 1 test
+test prop_model_selection_deterministic ... FAILED
+
+failures:
+
+---- prop_model_selection_deterministic stdout ----
+
+thread 'prop_model_selection_deterministic' (13948) panicked at crates\tar-control\tests\properties.rs:282:33:
+assertion failed: chosen_key <=
+    (candidate.needs.memory_bytes, candidate.needs.latency_ms,
+        candidate.model.0)
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+
+failures:
+    prop_model_selection_deterministic
+
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 2 filtered out; finished in 0.00s
+
+error: test failed, to rerun pass `-p tar-control --test properties`
