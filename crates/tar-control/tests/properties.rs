@@ -1,4 +1,4 @@
-//! Properti exhaustive kecil untuk tar-control. Setiap tes dinamai `prop_*`.
+﻿//! Properti exhaustive kecil untuk tar-control. Setiap tes dinamai `prop_*`.
 
 use tar_control::tck::{CognitivePath, Policy, PolicyRule};
 use tar_control::tgm::{GoalId, GoalManager, GoalState};
@@ -74,18 +74,18 @@ fn has_active_child(goals: &GoalManager<4>, id: GoalId) -> bool {
     false
 }
 
-fn check_goal_invariants(goals: &GoalManager<4>) {
+fn check_goal_invariants(goals: &GoalManager<4>, ops: &[Op]) {
     let mut count = 0usize;
     let mut id = GoalId(1);
     while let Some(record) = goals.get(id) {
         count += 1;
-        assert!(record.progress <= 100, "progress {} for {:?}", record.progress, record.id);
+        assert!(record.progress <= 100, "progress {} for {:?} after {:?}", record.progress, record.id, ops);
         if record.state == GoalState::Done {
-            assert_eq!(record.progress, 100);
-            assert!(!has_active_child(goals, record.id));
+            assert_eq!(record.progress, 100, "done progress after {:?}", ops);
+            assert!(!has_active_child(goals, record.id), "done {:?} with active child after {:?}", record.id, ops);
         }
         if let Some(parent) = record.parent {
-            assert!(parent.0 < record.id.0, "cycle at {:?}", record.id);
+            assert!(parent.0 < record.id.0, "cycle at {:?} after {:?}", record.id, ops);
         }
         id = GoalId(id.0 + 1);
     }
@@ -121,11 +121,11 @@ fn prop_goal_tree_invariants() {
             for &third in alphabet {
                 let mut goals = GoalManager::<4>::new();
                 apply(&mut goals, first);
-                check_goal_invariants(&goals);
+                check_goal_invariants(&goals, &[first]);
                 apply(&mut goals, second);
-                check_goal_invariants(&goals);
+                check_goal_invariants(&goals, &[first, second]);
                 apply(&mut goals, third);
-                check_goal_invariants(&goals);
+                check_goal_invariants(&goals, &[first, second, third]);
 
                 let mut replay = GoalManager::<4>::new();
                 apply(&mut replay, first);
@@ -185,3 +185,4 @@ fn prop_model_selection_deterministic() {
         }
     }
 }
+
