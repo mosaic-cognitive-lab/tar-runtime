@@ -46,3 +46,112 @@ fn route_hint_maps_to_cognitive_path() {
     assert_eq!(RouteHint::Anticipatable.path(), CognitivePath::Predictive);
     assert_eq!(RouteHint::Complex.path(), CognitivePath::Deliberative);
 }
+
+use tar_control::tck::{ModuleEntry, ModuleRegistry, ModuleState};
+use tar_core::{ModuleId, NodeId};
+
+fn entry(id: u16, path: CognitivePath, state: ModuleState) -> ModuleEntry {
+    ModuleEntry {
+        module: ModuleId(id),
+        path,
+        node: NodeId(7),
+        state,
+    }
+}
+
+#[test]
+fn registry_rejects_duplicate_and_overflow() {
+    let mut registry = ModuleRegistry::<2>::new();
+    registry
+        .register(entry(1, CognitivePath::Fast, ModuleState::Enabled))
+        .unwrap();
+    assert_eq!(
+        registry
+            .register(entry(1, CognitivePath::Predictive, ModuleState::Enabled))
+            .unwrap_err(),
+        TarError::InvalidInput
+    );
+    registry
+        .register(entry(2, CognitivePath::Fast, ModuleState::Enabled))
+        .unwrap();
+    assert_eq!(
+        registry
+            .register(entry(3, CognitivePath::Fast, ModuleState::Enabled))
+            .unwrap_err(),
+        TarError::CapacityExceeded
+    );
+    assert_eq!(registry.get(ModuleId(1)).unwrap().path, CognitivePath::Fast);
+}
+
+#[test]
+fn registry_zero_capacity_rejects_registration() {
+    let mut registry = ModuleRegistry::<0>::new();
+    assert_eq!(
+        registry
+            .register(entry(1, CognitivePath::Fast, ModuleState::Enabled))
+            .unwrap_err(),
+        TarError::CapacityExceeded
+    );
+    assert_eq!(
+        registry.route(CognitivePath::Fast).unwrap_err(),
+        TarError::NotFound
+    );
+}
+
+#[test]
+fn registry_lifecycle_transitions_are_explicit() {
+    let mut registry = ModuleRegistry::<1>::new();
+    registry
+        .register(entry(1, CognitivePath::Fast, ModuleState::Enabled))
+        .unwrap();
+    assert_eq!(registry.set_state(ModuleId(1), ModuleState::Enabled), Ok(()));
+    assert_eq!(registry.set_state(ModuleId(1), ModuleState::Disabled), Ok(()));
+    assert_eq!(
+        registry
+            .set_state(ModuleId(1), ModuleState::Faulted)
+            .unwrap_err(),
+        TarError::InvalidInput
+    );
+    assert_eq!(registry.set_state(ModuleId(1), ModuleState::Enabled), Ok(()));
+    assert_eq!(registry.set_state(ModuleId(1), ModuleState::Faulted), Ok(()));
+    assert_eq!(
+        registry
+            .set_state(ModuleId(1), ModuleState::Enabled)
+            .unwrap_err(),
+        TarError::InvalidInput
+    );
+    assert_eq!(registry.set_state(ModuleId(1), ModuleState::Disabled), Ok(()));
+    assert_eq!(
+        registry
+            .set_state(ModuleId(9), ModuleState::Enabled)
+            .unwrap_err(),
+        TarError::NotFound
+    );
+}
+
+#[test]
+fn registry_route_returns_first_enabled_module() {
+    let mut registry = ModuleRegistry::<3>::new();
+    registry
+        .register(entry(2, CognitivePath::Fast, ModuleState::Disabled))
+        .unwrap();
+    registry
+        .register(entry(1, CognitivePath::Fast, ModuleState::Enabled))
+        .unwrap();
+    registry
+        .register(entry(3, CognitivePath::Predictive, ModuleState::Enabled))
+        .unwrap();
+    assert_eq!(
+        registry.route(CognitivePath::Fast).unwrap().module,
+        ModuleId(1)
+    );
+    registry.set_state(ModuleId(1), ModuleState::Disabled).unwrap();
+    assert_eq!(
+        registry.route(CognitivePath::Fast).unwrap_err(),
+        TarError::Unavailable
+    );
+    assert_eq!(
+        registry.route(CognitivePath::Deliberative).unwrap_err(),
+        TarError::NotFound
+    );
+}
