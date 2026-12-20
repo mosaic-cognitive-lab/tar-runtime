@@ -118,16 +118,21 @@ fn prop_goal_tree_invariants() {
     let alphabet = &alphabet[..len];
     for &first in alphabet {
         for &second in alphabet {
-            let mut goals = GoalManager::<4>::new();
-            apply(&mut goals, first);
-            check_goal_invariants(&goals);
-            apply(&mut goals, second);
-            check_goal_invariants(&goals);
+            for &third in alphabet {
+                let mut goals = GoalManager::<4>::new();
+                apply(&mut goals, first);
+                check_goal_invariants(&goals);
+                apply(&mut goals, second);
+                check_goal_invariants(&goals);
+                apply(&mut goals, third);
+                check_goal_invariants(&goals);
 
-            let mut replay = GoalManager::<4>::new();
-            apply(&mut replay, first);
-            apply(&mut replay, second);
-            assert_eq!(goals.next_ready(), replay.next_ready());
+                let mut replay = GoalManager::<4>::new();
+                apply(&mut replay, first);
+                apply(&mut replay, second);
+                apply(&mut replay, third);
+                assert_eq!(goals.next_ready(), replay.next_ready());
+            }
         }
     }
 }
