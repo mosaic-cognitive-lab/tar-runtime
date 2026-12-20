@@ -14,7 +14,7 @@ Workspace Rust untuk implementasi **TAR-0** (*Tiny Agent Runtime*) dan edge AI F
 | [`crates/tar-edge-c3`](crates/tar-edge-c3) | Library `#![no_std]` TRS threshold/hysteresis, alert TCMP `0x0101`, `SleepUntil`, perencana deep sleep + firmware ESP32-C3 (`esp-hal 1.2.3`) di balik feature `firmware`. Lihat [README crate](crates/tar-edge-c3/README.md). | 14 + 6 properti |
 | [`crates/tar-control`](crates/tar-control) | Kontrol inti Fase 3 `#![no_std]`, zero-heap: `TCK` policy immutable + registry modul + routing jalur kognisi, `TGM` goal manager, `TMR` katalog spesialis, dan `ControlPlane` terintegrasi. | 25 |
 | [`crates/tar-edge-c3/evidence`](crates/tar-edge-c3/evidence) | Bukti mentah: trace ESP-EMU v1.5.0, screenshot boot/wake, serial board COM3, re-enumerasi USB. | - |
-| [`verify/`](verify/README.md) | Ledger properti `100x` (8 `holds`, 8 file waived), edit cacat, output mutasi, dan run gagal. | - |
+| [`verify/`](verify/README.md) | Ledger properti `100x` (9 `holds`, 2 retired, 8 file waived), edit cacat, output mutasi, dan run gagal. | - |
 | [`scripts/check_phase2b.py`](scripts/check_phase2b.py) | Cek cepat: tes workspace, properti edge, cek RISC-V, dan tes Python bila repo `experiments` ada di sebelahnya. | - |
 | [`scripts/render_demo.py`](scripts/render_demo.py), [`demo.html`](demo.html) | Halaman demo host yang dirender dari stdout nyata `edge_demo`. | - |
 
