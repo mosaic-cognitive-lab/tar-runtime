@@ -1,0 +1,21 @@
+# Build artifacts
+target/
+
+# Office temporary lock files
+~$*
+
+# Local runtime WAL / temp files
+*.twal
+*.compact.tmp
+*.tmp
+
+# Generated firmware images (rebuild with crates/tar-edge-c3/scripts/build-image.ps1)
+crates/tar-edge-c3/firmware/*.bin
+
+# Python cache
+__pycache__/
+*.pyc
+
+# OS metadata
+.DS_Store
+Thumbs.db

@@ -1,0 +1,65 @@
+# made by 100x verify mutate
+# command: python -m unittest discover -s experiments/tnr_tnm/tests -p test_tnr.py
+# defect: experiments/tnr_tnm/tnr.py:74 edit: write blends with the gate inverted, so a zero-gate write overwrites the old pattern
+# exit: 1
+# digest: 39d1005e2624450e
+FAIL  tnr-gate-invariant. a planted defect made the check fail at experiments/tnr_tnm/tnr.py:74: edit: write blends with the gate inverted, so a zero-gate write overwrites the old pattern (exit 1)
+F.FF..EFF
+======================================================================
+ERROR: test_ungated_overwrite_replaces_pattern (test_tnr.TNRMemoryTests.test_ungated_overwrite_replaces_pattern)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<project>\experiments\tnr_tnm\tests\test_tnr.py", line 41, in test_ungated_overwrite_replaces_pattern
+    self.assertEqual(recall.slot, 0)
+                     ^^^^^^^^^^^
+AttributeError: 'NoneType' object has no attribute 'slot'
+
+======================================================================
+FAIL: test_capacity_task_full_slots_recall_and_overload_drops (test_tnr.TNRMemoryTests.test_capacity_task_full_slots_recall_and_overload_drops)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<project>\experiments\tnr_tnm\tests\test_tnr.py", line 80, in test_capacity_task_full_slots_recall_and_overload_drops
+    self.assertEqual(row["capacity_accuracy"], 1.0)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 0.0 != 1.0
+
+======================================================================
+FAIL: test_gate_protects_against_distractor (test_tnr.TNRMemoryTests.test_gate_protects_against_distractor)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<project>\experiments\tnr_tnm\tests\test_tnr.py", line 32, in test_gate_protects_against_distractor
+    self.assertGreater(recall.similarity, 0.95)
+    ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 0.6197397708892822 not greater than 0.95
+
+======================================================================
+FAIL: test_gating_task_protected_beats_ungated (test_tnr.TNRMemoryTests.test_gating_task_protected_beats_ungated)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<project>\experiments\tnr_tnm\tests\test_tnr.py", line 86, in test_gating_task_protected_beats_ungated
+    self.assertEqual(result["protected_accuracy"], 1.0)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 0.0 != 1.0
+
+======================================================================
+FAIL: test_write_and_read_exact_pattern (test_tnr.TNRMemoryTests.test_write_and_read_exact_pattern)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<project>\experiments\tnr_tnm\tests\test_tnr.py", line 20, in test_write_and_read_exact_pattern
+    self.assertIsNotNone(recall)
+    ~~~~~~~~~~~~~~~~~~~~^^^^^^^^
+AssertionError: unexpectedly None
+
+======================================================================
+FAIL: test_zero_gate_write_leaves_old_pattern_intact (test_tnr.TNRMemoryTests.test_zero_gate_write_leaves_old_pattern_intact)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<project>\experiments\tnr_tnm\tests\test_tnr.py", line 55, in test_zero_gate_write_leaves_old_pattern_intact
+    self.assertAlmostEqual(recall.similarity, 1.0, places=5)
+    ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 0.0 != 1.0 within 5 places (1.0 difference)
+
+----------------------------------------------------------------------
+Ran 9 tests in 0.036s
+
+FAILED (failures=5, errors=1)

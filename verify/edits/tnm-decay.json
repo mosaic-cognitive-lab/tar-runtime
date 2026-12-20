@@ -1,0 +1,8 @@
+[
+  {
+    "file": "experiments/tnr_tnm/tnm.py",
+    "find": "return max(row.items(), key=lambda item: (item[1], -item[0]))[0]",
+    "replace": "return max(row.items(), key=lambda item: (item[1], item[0]))[0]",
+    "why": "predict breaks equal-weight ties toward the higher token id instead of the lower"
+  }
+]

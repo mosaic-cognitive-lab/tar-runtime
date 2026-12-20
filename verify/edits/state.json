@@ -1,0 +1,8 @@
+[
+  {
+    "file": "crates/tar-edge-c3/src/runtime.rs",
+    "find": "            ReflexState::Alerted => 1,\n",
+    "replace": "            ReflexState::Alerted => 0,\n",
+    "why": "EdgeState encode maps Alerted to Normal byte, so decode roundtrip returns the wrong state"
+  }
+]

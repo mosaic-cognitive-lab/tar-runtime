@@ -1,0 +1,349 @@
+﻿ESP-ROM:esp32c3-api1-20210207
+Build:Feb  7 2021
+rst:0x15 (USB_UART_CHIP_RESET),boot:0xc (SPI_FAST_FLASH_BOOT)
+Saved PC:0x420126de
+SPIWP:0xee
+mode:DIO, clock div:2
+load:0x3fcd5830,len:0x1404
+load:0x403cbf10,len:0xc98
+load:0x403ce710,len:0x2f5c
+entry 0x403cbf1a
+I (19) boot: ESP-IDF v6.1-829-g9a97f6c54ec 2nd stage bootloader
+I (20) boot: chip revision: v0.4
+I (20) boot.esp32c3: SPI Speed      : 40MHz
+I (21) boot.esp32c3: SPI Mode       : DIO
+I (24) boot.esp32c3: SPI Flash Size : 4MB
+I (28) boot: Partition Table:
+I (31) boot: ## Label            Usage          Type ST Offset   Length
+I (37) boot:  0 nvs              WiFi data        01 02 00009000 00006000
+I (44) boot:  1 phy_init         RF data          01 01 0000f000 00001000
+I (50) boot:  2 factory          factory app      00 00 00010000 003f0000
+I (57) esp_image: segment 0: paddr=00010020 vaddr=3c000020 size=03290h ( 12944) map
+I (67) esp_image: segment 1: paddr=000132b8 vaddr=3fc81330 size=002e0h (   736) load
+I (72) esp_image: segment 2: paddr=000135a0 vaddr=40380000 size=0132ch (  4908) load
+I (80) esp_image: segment 3: paddr=000148d4 vaddr=00000000 size=0b744h ( 46916) 
+I (97) esp_image: segment 4: paddr=00020020 vaddr=42010020 size=08e84h ( 36484) map
+I (105) boot: Loaded app from partition at offset 0x10000
+
+TAR-EDGE-C3 Phase 2B edge profile A
+boot: rtc_ms=1834221 wake_cause_timer=false wake_cause_empty=true rtc_marker=0x00000000
+boot: cold boot (no SleepUntil marker; fresh trace)
+TRS config: threshold=3000 cd, hysteresis=200 cd, release=2800 cd
+sample[0]=2200 cd -> Normal (no alert)
+sample[1]=2850 cd -> Normal (no alert)
+sample[2]=3040 cd -> Alerted ALERT seq=1
+TCMP alert frame (88 bytes):
+54434d500103020001000000000000000000000000000000d06fe5cf8b01000001000000000000000100010001000000000000000000000000000000000000008813000001010c000100e00bb80bc80001000000c67834c1
+TCMP decode ok: kind=Event payload_type=0x0101 msg_id=1 ts_ms=1700000002000 consumed=88 crc=ok
+TCMP alert fields: sample=3040 cd threshold=3000 cd hysteresis=200 cd seq=1
+sample[3]=3500 cd -> Alerted (no alert)
+sample[4]=3400 cd -> Alerted (no alert)
+sample[5]=2900 cd -> Alerted (no alert)
+sample[6]=2810 cd -> Alerted (no alert)
+sample[7]=2600 cd -> Normal (no alert)
+sample[8]=3000 cd -> Alerted ALERT seq=2
+TCMP alert frame (88 bytes):
+ESP-ROM:esp32c3-api1-20210207
+Build:Feb  7 2021
+rst:0x15 (USB_UART_CHIP_RESET),boot:0xc (SPI_FAST_FLASH_BOOT)
+Saved PC:0x420126de
+SPIWP:0xee
+mode:DIO, clock div:2
+load:0x3fcd5830,len:0x1404
+load:0x403cbf10,len:0xc98
+load:0x403ce710,len:0x2f5c
+entry 0x403cbf1a
+I (19) boot: ESP-IDF v6.1-829-g9a97f6c54ec 2nd stage bootloader
+I (20) boot: chip revision: v0.4
+I (20) boot.esp32c3: SPI Speed      : 40MHz
+I (21) boot.esp32c3: SPI Mode       : DIO
+I (24) boot.esp32c3: SPI Flash Size : 4MB
+I (28) boot: Partition Table:
+I (31) boot: ## Label            Usage          Type ST Offset   Length
+I (37) boot:  0 nvs              WiFi data        01 02 00009000 00006000
+I (44) boot:  1 phy_init         RF data          01 01 0000f000 00001000
+I (50) boot:  2 factory          factory app      00 00 00010000 003f0000
+I (57) esp_image: segment 0: paddr=00010020 vaddr=3c000020 size=03290h ( 12944) map
+I (67) esp_image: segment 1: paddr=000132b8 vaddr=3fc81330 size=002e0h (   736) load
+I (72) esp_image: segment 2: paddr=000135a0 vaddr=40380000 size=0132ch (  4908) load
+I (80) esp_image: segment 3: paddr=000148d4 vaddr=00000000 size=0b744h ( 46916) 
+I (97) esp_image: segment 4: paddr=00020020 vaddr=42010020 size=08e84h ( 36484) map
+I (105) boot: Loaded app from partition at offset 0x10000
+
+TAR-EDGE-C3 Phase 2B edge profile A
+boot: rtc_ms=1835191 wake_cause_timer=false wake_cause_empty=true rtc_marker=0x00000000
+boot: cold boot (no SleepUntil marker; fresh trace)
+TRS config: threshold=3000 cd, hysteresis=200 cd, release=2800 cd
+sample[0]=2200 cd -> Normal (no alert)
+sample[1]=2850 cd -> Normal (no alert)
+sample[2]=3040 cd -> Alerted ALERT seq=1
+TCMP alert frame (88 bytes):
+54434d500103020001000000000000000000000000000000d06fe5cf8b01000001000000000000000100010001000000000000000000000000000000000000008813000001010c000100e00bb80bc80001000000c67834c1
+TCMP decode ok: kind=Event payload_type=0x0101 msg_id=1 ts_ms=1700000002000 consumed=88 crc=ok
+TCMP alert fields: sample=3040 cd threshold=3000 cd hysteresis=200 cd seq=1
+sample[3]=3500 cd -> Alerted (no alert)
+sample[4]=3400 cd -> Alerted (no alert)
+sample[5]=2900 cd -> Alerted (no alert)
+sample[6]=2810 cd -> Alerted (no alert)
+sample[7]=2600 cd -> Normal (no alert)
+sample[8]=3000 cd -> Alerted ALERT seq=2
+TCMP alert frame (88 bytes):
+54434d5001030200020000000000000000000000000000004087e5cf8b01000001000000000000000100010001000000ESP-ROM:esp32c3-api1-20210207
+Build:Feb  7 2021
+rst:0x15 (USB_UART_CHIP_RESET),boot:0xc (SPI_FAST_FLASH_BOOT)
+Saved PC:0x420126de
+SPIWP:0xee
+mode:DIO, clock div:2
+load:0x3fcd5830,len:0x1404
+load:0x403cbf10,len:0xc98
+load:0x403ce710,len:0x2f5c
+entry 0x403cbf1a
+I (19) boot: ESP-IDF v6.1-829-g9a97f6c54ec 2nd stage bootloader
+I (20) boot: chip revision: v0.4
+I (20) boot.esp32c3: SPI Speed      : 40MHz
+I (21) boot.esp32c3: SPI Mode       : DIO
+I (24) boot.esp32c3: SPI Flash Size : 4MB
+I (28) boot: Partition Table:
+I (31) boot: ## Label            Usage          Type ST Offset   Length
+I (37) boot:  0 nvs              WiFi data        01 02 00009000 00006000
+I (44) boot:  1 phy_init         RF data          01 01 0000f000 00001000
+I (50) boot:  2 factory          factory app      00 00 00010000 003f0000
+I (57) esp_image: segment 0: paddr=00010020 vaddr=3c000020 size=03290h ( 12944) map
+I (67) esp_image: segment 1: paddr=000132b8 vaddr=3fc81330 size=002e0h (   736) load
+I (72) esp_image: segment 2: paddr=000135a0 vaddr=40380000 size=0132ch (  4908) load
+I (80) esp_image: segment 3: paddr=000148d4 vaddr=00000000 size=0b744h ( 46916) 
+I (97) esp_image: segment 4: paddr=00020020 vaddr=42010020 size=08e84h ( 36484) map
+I (105) boot: Loaded app from partition at offset 0x10000
+
+TAR-EDGE-C3 Phase 2B edge profile A
+boot: rtc_ms=1836148 wake_cause_timer=false wake_cause_empty=true rtc_marker=0x00000000
+boot: cold boot (no SleepUntil marker; fresh trace)
+TRS config: threshold=3000 cd, hysteresis=200 cd, release=2800 cd
+sample[0]=2200 cd -> Normal (no alert)
+sample[1]=2850 cd -> Normal (no alert)
+sample[2]=3040 cd -> Alerted ALERT seq=1
+TCMP alert frame (88 bytes):
+54434d500103020001000000000000000000000000000000d06fe5cf8b01000001000000000000000100010001000000000000000000000000000000000000008813000001010c000100e00bb80bc80001000000c67834c1
+TCMP decode ok: kind=Event payload_type=0x0101 msg_id=1 ts_ms=1700000002000 consumed=88 crc=ok
+TCMP alert fields: sample=3040 cd threshold=3000 cd hysteresis=200 cd seq=1
+sample[3]=3500 cd -> Alerted (no alert)
+sample[4]=3400 cd -> Alerted (no alert)
+sample[5]=2900 cd -> Alerted (no alert)
+sample[6]=2810 cd -> Alerted (no alert)
+sample[7]=2600 cd -> Normal (no alert)
+sample[8]=3000 cd -> Alerted ALERT seq=2
+TCMP alert frame (88 bytes):
+54434d5001030200020000000000000000000000000000004087e5cf8b01000001000000000000000100010001000000000000000000000000000000000000008813000001010c000100b80bb80bc800020000006933af0b
+TCMP decode ok: kind=Event payload_type=0x0101 msg_id=2 ts_ms=1700000008000 consumed=88 crc=ok
+TCMP alert fields: sample=3000 cd threshold=3000 cd hysteresis=200 cd seq=2
+sample[9]=3100 cd -> Alerted (no alert)
+TRS summary: samples=10 alerts=2 final_state=Alerted
+pump: dispatches=1 timers_materialized=0 idle=true
+agent: lifecycle=Sleeping samples=1 alerts=1 state_rev=1 wake_at_utc_ms=Some(1700000002000)
+plan_sleep: DeepSleep wake_at_utc_ms=1700000002000
+SleepRequest ok: timer_id=0x4544474500000001 wake_at_utc_ms=1700000002000
+guard wake_at<=now: rejected=true
+SLEEP_UNTIL rtc_deep_sleep armed_ms=1500 marker=0x54415245 (wake via RTC timer)
+ESP-ROM:esp32c3-api1-20210207
+Build:Feb  7 2021
+rst:0x15 (USB_UART_CHIP_RESET),boot:0xc (SPI_FAST_FLASH_BOOT)
+Saved PC:0x420126de
+SPIWP:0xee
+mode:DIO, clock div:2
+load:0x3fcd5830,len:0x1404
+load:0x403cbf10,len:0xc98
+load:0x403ce710,len:0x2f5c
+entry 0x403cbf1a
+I (19) boot: ESP-IDF v6.1-829-g9a97f6c54ec 2nd stage bootloader
+I (20) boot: chip revision: v0.4
+I (20) boot.esp32c3: SPI Speed      : 40MHz
+I (21) boot.esp32c3: SPI Mode       : DIO
+I (24) boot.esp32c3: SPI Flash Size : 4MB
+I (28) boot: Partition Table:
+I (31) boot: ## Label            Usage          Type ST Offset   Length
+I (37) boot:  0 nvs              WiFi data        01 02 00009000 00006000
+I (44) boot:  1 phy_init         RF data          01 01 0000f000 00001000
+I (50) boot:  2 factory          factory app      00 00 00010000 003f0000
+I (57) esp_image: segment 0: paddr=00010020 vaddr=3c000020 size=03290h ( 12944) map
+I (67) esp_image: segment 1: paddr=000132b8 vaddr=3fc81330 size=002e0h (   736) load
+I (72) esp_image: segment 2: paddr=000135a0 vaddr=40380000 size=0132ch (  4908) load
+I (80) esp_image: segment 3: paddr=000148d4 vaddr=00000000 size=0b744h ( 46916) 
+I (97) esp_image: segment 4: paddr=00020020 vaddr=42010020 size=08e84h ( 36484) map
+I (105) boot: Loaded app from partition at offset 0x10000
+
+TAR-EDGE-C3 Phase 2B edge profile A
+boot: rtc_ms=1839233 wake_cause_timer=false wake_cause_empty=true rtc_marker=0x00000000
+boot: cold boot (no SleepUntil marker; fresh trace)
+TRS config: threshold=3000 cd, hysteresis=200 cd, release=2800 cd
+sample[0]=2200 cd -> Normal (no alert)
+sample[1]=2850 cd -> Normal (no alert)
+sample[2]=3040 cd -> Alerted ALERT seq=1
+TCMP alert frame (88 bytes):
+54434d500103020001000000000000000000000000000000d06fe5cf8b01000001000000000000000100010001000000000000000000000000000000000000008813000001010c000100e00bb80bc80001000000c67834c1
+TCMP decode ok: kind=Event payload_type=0x0101 msg_id=1 ts_ms=1700000002000 consumed=88 crc=ok
+TCMP alert fields: sample=3040 cd threshold=3000 cd hysteresis=200 cd seq=1
+sample[3]=3500 cd -> Alerted (no alert)
+sample[4]=3400 cd -> Alerted (no alert)
+sample[5]=2900 cd -> Alerted (no alert)
+sample[6]=2810 cd -> Alerted (no alert)
+sample[7]=2600 cd -> Normal (no alert)
+sample[8]=3000 cd -> Alerted ALERT seq=2
+TCMP alert frame (88 bytes):
+54434d5001030200020000000000000000000000000000004087e5cf8b01000001000000000000000100010001000000000000000000000000000000000000008813000001010c000100b80bb80bc800020000006933af0b
+TCMP decode ok: kind=Event payload_type=0x0101 msg_id=2 ts_ms=1700000008000 consumed=88 crc=ok
+TCMP alert fields: sample=3000 cd threshold=3000 cd hysteresis=200 cd seq=2
+sample[9]=3100 cd -> Alerted (no alert)
+TRS summary: samples=10 alerts=2 final_state=Alerted
+pump: dispatches=1 timers_materialized=0 idle=true
+agent: lifecycle=Sleeping samples=1 alerts=1 state_rev=1 wake_at_utc_ms=Some(1700000002000)
+plan_sleep: DeepSleep wake_at_utc_ms=1700000002000
+SleepRequest ok: timer_id=0x4544474500000001 wake_at_utc_ms=1700000002000
+guard wake_at<=now: rejected=true
+SLEEP_UNTIL rtc_deep_sleep armed_ms=1500 marker=0x54415245 (wake via RTC timer)
+ESP-ROM:esp32c3-api1-20210207
+Build:Feb  7 2021
+rst:0x15 (USB_UART_CHIP_RESET),boot:0xc (SPI_FAST_FLASH_BOOT)
+Saved PC:0x420126de
+SPIWP:0xee
+mode:DIO, clock div:2
+load:0x3fcd5830,len:0x1404
+load:0x403cbf10,len:0xc98
+load:0x403ce710,len:0x2f5c
+entry 0x403cbf1a
+I (19) boot: ESP-IDF v6.1-829-g9a97f6c54ec 2nd stage bootloader
+I (20) boot: chip revision: v0.4
+I (20) boot.esp32c3: SPI Speed      : 40MHz
+I (21) boot.esp32c3: SPI Mode       : DIO
+I (24) boot.esp32c3: SPI Flash Size : 4MB
+I (28) boot: Partition Table:
+I (31) boot: ## Label            Usage          Type ST Offset   Length
+I (37) boot:  0 nvs              WiFi data        01 02 00009000 00006000
+I (44) boot:  1 phy_init         RF data          01 01 0000f000 00001000
+I (50) boot:  2 factory          factory app      00 00 00010000 003f0000
+I (57) esp_image: segment 0: paddr=00010020 vaddr=3c000020 size=03290h ( 12944) map
+I (67) esp_image: segment 1: paddr=000132b8 vaddr=3fc81330 size=002e0h (   736) load
+I (72) esp_image: segment 2: paddr=000135a0 vaddr=40380000 size=0132ch (  4908) load
+I (80) esp_image: segment 3: paddr=000148d4 vaddr=00000000 size=0b744h ( 46916) 
+I (97) esp_image: segment 4: paddr=00020020 vaddr=42010020 size=08e84h ( 36484) map
+I (105) boot: Loaded app from partition at offset 0x10000
+
+TAR-EDGE-C3 Phase 2B edge profile A
+boot: rtc_ms=1840705 wake_cause_timer=false wake_cause_empty=true rtc_marker=0x00000000
+boot: cold boot (no SleepUntil marker; fresh trace)
+TRS config: threshold=3000 cd, hysteresis=200 cd, release=2800 cd
+sample[0]=2200 cd -> Normal (no alert)
+sample[1]=2850 cd -> Normal (no alert)
+sample[2]=3040 cd -> Alerted ALERT seq=1
+TCMP alert frame (88 bytes):
+54434d500103020001000000000000000000000000000000d06fe5cf8b01000001000000000000000100010001000000000000000000000000000000000000008813000001010c000100e00bb80bc80001000000c67834c1
+TCMP decode ok: kind=Event payload_type=0x0101 msg_id=1 ts_ms=1700000002000 consumed=88 crc=ok
+TCMP alert fields: sample=3040 cd threshold=3000 cd hysteresis=200 cd seq=1
+sample[3]=3500 cd -> Alerted (no alert)
+sample[4]=3400 cd -> Alerted (no alert)
+sample[5]=2900 cd -> Alerted (no alert)
+sample[6]=2810 cd -> Alerted (no alert)
+sample[7]=2600 cd -> Normal (no alert)
+sample[8]=3000 cd -> Alerted ALERT seq=2
+TCMP alert frame (88 bytes):
+ESP-ROM:esp32c3-api1-20210207
+Build:Feb  7 2021
+rst:0x15 (USB_UART_CHIP_RESET),boot:0xc (SPI_FAST_FLASH_BOOT)
+Saved PC:0x420126de
+SPIWP:0xee
+mode:DIO, clock div:2
+load:0x3fcd5830,len:0x1404
+load:0x403cbf10,len:0xc98
+load:0x403ce710,len:0x2f5c
+entry 0x403cbf1a
+I (19) boot: ESP-IDF v6.1-829-g9a97f6c54ec 2nd stage bootloader
+I (20) boot: chip revision: v0.4
+I (20) boot.esp32c3: SPI Speed      : 40MHz
+I (21) boot.esp32c3: SPI Mode       : DIO
+I (24) boot.esp32c3: SPI Flash Size : 4MB
+I (28) boot: Partition Table:
+I (31) boot: ## Label            Usage          Type ST Offset   Length
+I (37) boot:  0 nvs              WiFi data        01 02 00009000 00006000
+I (44) boot:  1 phy_init         RF data          01 01 0000f000 00001000
+I (50) boot:  2 factory          factory app      00 00 00010000 003f0000
+I (57) esp_image: segment 0: paddr=00010020 vaddr=3c000020 size=03290h ( 12944) map
+I (67) esp_image: segment 1: paddr=000132b8 vaddr=3fc81330 size=002e0h (   736) load
+I (72) esp_image: segment 2: paddr=000135a0 vaddr=40380000 size=0132ch (  4908) load
+I (80) esp_image: segment 3: paddr=000148d4 vaddr=00000000 size=0b744h ( 46916) 
+I (97) esp_image: segment 4: paddr=00020020 vaddr=42010020 size=08e84h ( 36484) map
+I (105) boot: Loaded app from partition at offset 0x10000
+
+TAR-EDGE-C3 Phase 2B edge profile A
+boot: rtc_ms=1842474 wake_cause_timer=false wake_cause_empty=true rtc_marker=0x00000000
+boot: cold boot (no SleepUntil marker; fresh trace)
+TRS config: threshold=3000 cd, hysteresis=200 cd, release=2800 cd
+sample[0]=2200 cd -> Normal (no alert)
+sample[1]=2850 cd -> Normal (no alert)
+sample[2]=3040 cd -> Alerted ALERT seq=1
+TCMP alert frame (88 bytes):
+54434d500103020001000000000000000000000000000000d06fe5cf8b01000001000000000000000100010001000000000000000000000000000000000000008813000001010c000100e00bb80bc80001000000c67834c1
+TCMP decode ok: kind=Event payload_type=0x0101 msg_id=1 ts_ms=1700000002000 consumed=88 crc=ok
+TCMP alert fields: sample=3040 cd threshold=3000 cd hysteresis=200 cd seq=1
+sample[3]=3500 cd -> Alerted (no alert)
+sample[4]=3400 cd -> Alerted (no alert)
+sample[5]=2900 cd -> Alerted (no alert)
+sample[6]=2810 cd -> Alerted (no alert)
+sample[7]=2600 cd -> Normal (no alert)
+sample[8]=3000 cd -> Alerted ALERT seq=2
+TCMP alert frame (88 bytes):
+54434d5001030200020000000000000000000000000000004087e5cf8b01000001000000000000000100010001000000000000000000000000000000000000008813000001010c000100b80bb80bc800020000006933af0b
+TCMP decode ok: kind=Event payload_type=0x0101 msg_id=2 ts_ms=1700000008000 consumed=88 crc=ok
+TCMP alert fields: sample=3000 cd threshold=3000 cd hysteresis=200 cd seq=2
+sample[9]=3100 cd -> Alerted (no alert)
+TRS summary: samples=10 alerts=2 final_state=Alerted
+pump: dispatches=1 timers_materialized=0 idle=true
+agent: lifecycle=Sleeping samples=1 alerts=1 state_rev=1 wake_at_utc_ms=Some(1700000002000)
+plan_sleep: DeepSleep wake_at_utc_ms=1700000002000
+SleepRequest ok: timer_id=0x4544474500000001 wake_at_utc_ms=1700000002000
+guard wake_at<=now: rejected=true
+SLEEP_UNTIL rtc_deep_sleep armed_ms=1500 marker=0x54415245 (wake via RTC timer)
+ESP-ROM:esp32c3-api1-20210207
+Build:Feb  7 2021
+rst:0x15 (USB_UART_CHIP_RESET),boot:0xc (SPI_FAST_FLASH_BOOT)
+Saved PC:0x420126de
+SPIWP:0xee
+mode:DIO, clock div:2
+load:0x3fcd5830,len:0x1404
+load:0x403cbf10,len:0xc98
+load:0x403ce710,len:0x2f5c
+entry 0x403cbf1a
+I (19) boot: ESP-IDF v6.1-829-g9a97f6c54ec 2nd stage bootloader
+I (20) boot: chip revision: v0.4
+I (20) boot.esp32c3: SPI Speed      : 40MHz
+I (21) boot.esp32c3: SPI Mode       : DIO
+I (24) boot.esp32c3: SPI Flash Size : 4MB
+I (28) boot: Partition Table:
+I (31) boot: ## Label            Usage          Type ST Offset   Length
+I (37) boot:  0 nvs              WiFi data        01 02 00009000 00006000
+I (44) boot:  1 phy_init         RF data          01 01 0000f000 00001000
+I (50) boot:  2 factory          factory app      00 00 00010000 003f0000
+I (57) esp_image: segment 0: paddr=00010020 vaddr=3c000020 size=03290h ( 12944) map
+I (67) esp_image: segment 1: paddr=000132b8 vaddr=3fc81330 size=002e0h (   736) load
+I (72) esp_image: segment 2: paddr=000135a0 vaddr=40380000 size=0132ch (  4908) load
+I (80) esp_image: segment 3: paddr=000148d4 vaddr=00000000 size=0b744h ( 46916) 
+I (97) esp_image: segment 4: paddr=00020020 vaddr=42010020 size=08e84h ( 36484) map
+I (105) boot: Loaded app from partition at offset 0x10000
+
+TAR-EDGE-C3 Phase 2B edge profile A
+boot: rtc_ms=1845971 wake_cause_timer=false wake_cause_empty=true rtc_marker=0x00000000
+boot: cold boot (no SleepUntil marker; fresh trace)
+TRS config: threshold=3000 cd, hysteresis=200 cd, release=2800 cd
+sample[0]=2200 cd -> Normal (no alert)
+sample[1]=2850 cd -> Normal (no alert)
+sample[2]=3040 cd -> Alerted ALERT seq=1
+TCMP alert frame (88 bytes):
+54434d500103020001000000000000000000000000000000d06fe5cf8b01000001000000000000000100010001000000000000000000000000000000000000008813000001010c000100e00bb80bc80001000000c67834c1
+TCMP decode ok: kind=Event payload_type=0x0101 msg_id=1 ts_ms=1700000002000 consumed=88 crc=ok
+TCMP alert fields: sample=3040 cd threshold=3000 cd hysteresis=200 cd seq=1
+sample[3]=3500 cd -> Alerted (no alert)
+sample[4]=3400 cd -> Alerted (no alert)
+sample[5]=2900 cd -> Alerted (no alert)
+sample[6]=2810 cd -> Alerted (no alert)
+sample[7]=2600 cd -> Normal (no alert)
+sample[8]=3000 cd -> Alerted ALERT seq=2
+TCMP alert frame (88 bytes):
+54434d5001030200020000000000000000000000000000004087e5cf8b01000001000000000000000100010001000000

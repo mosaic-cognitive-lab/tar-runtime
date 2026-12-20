@@ -1,0 +1,30 @@
+# made by 100x verify mutate
+# command: cargo test -p tar-edge-c3 --test properties prop_liveness -- --exact
+# defect: crates/tar-edge-c3/src/runtime.rs:197 edit: Alert turns never schedule SleepUntil, so no timer is persisted or woken on restart
+# exit: 101
+# digest: fe9bbd494af037f5
+FAIL  liveness. a planted defect made the check fail at crates/tar-edge-c3/src/runtime.rs:197: edit: Alert turns never schedule SleepUntil, so no timer is persisted or woken on restart (exit 101)
+Compiling tar-edge-c3 v0.1.0 (<project>\crates\tar-edge-c3)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 1.48s
+     Running tests\properties.rs (D:\CARGO_BUILD\debug\build\tar-edge-c3/2ed23de9164bd7f5\out\properties-2ed23de9164bd7f5.exe)
+
+running 1 test
+test prop_liveness ... FAILED
+
+failures:
+
+---- prop_liveness stdout ----
+
+thread 'prop_liveness' (19068) panicked at crates\tar-edge-c3\tests\properties.rs:496:9:
+assertion `left == right` failed
+  left: Enabled
+ right: Sleeping
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+
+failures:
+    prop_liveness
+
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 5 filtered out; finished in 0.01s
+
+error: test failed, to rerun pass `-p tar-edge-c3 --test properties`

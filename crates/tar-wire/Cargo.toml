@@ -1,0 +1,8 @@
+[package]
+name = "tar-wire"
+version = "0.1.0"
+edition = "2021"
+description = "TCMP v0.1 binary codec, WAL framing, and IEEE CRC32 in no_std zero-heap Rust"
+license = "MIT OR Apache-2.0"
+
+[dependencies]

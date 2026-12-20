@@ -1,0 +1,3 @@
+﻿257 ms COM3 present=True
+500 ms COM3 present=False
+2283 ms COM3 present=True

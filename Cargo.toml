@@ -1,0 +1,9 @@
+[workspace]
+members = ["crates/tar-core", "crates/tar-wire", "crates/tar-store-host", "crates/tar-edge-c3"]
+resolver = "2"
+
+[profile.release]
+opt-level = "s"
+lto = true
+codegen-units = 1
+

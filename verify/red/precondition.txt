@@ -1,0 +1,30 @@
+# made by 100x verify mutate
+# command: cargo test -p tar-edge-c3 --test properties prop_preconditions -- --exact
+# defect: crates/tar-edge-c3/src/sleep.rs:14 edit: A wake_at equal to now is silently accepted instead of refused as InvalidInput
+# exit: 101
+# digest: 10e0fecd92cdef32
+FAIL  precondition. a planted defect made the check fail at crates/tar-edge-c3/src/sleep.rs:14: edit: A wake_at equal to now is silently accepted instead of refused as InvalidInput (exit 101)
+Compiling tar-edge-c3 v0.1.0 (<project>\crates\tar-edge-c3)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 1.62s
+     Running tests\properties.rs (D:\CARGO_BUILD\debug\build\tar-edge-c3/2ed23de9164bd7f5\out\properties-2ed23de9164bd7f5.exe)
+
+running 1 test
+test prop_preconditions ... FAILED
+
+failures:
+
+---- prop_preconditions stdout ----
+
+thread 'prop_preconditions' (13544) panicked at crates\tar-edge-c3\tests\properties.rs:216:17:
+assertion `left == right` failed
+  left: Ok(())
+ right: Err(InvalidInput)
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+
+failures:
+    prop_preconditions
+
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 5 filtered out; finished in 0.00s
+
+error: test failed, to rerun pass `-p tar-edge-c3 --test properties`

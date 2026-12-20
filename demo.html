@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TAR-EDGE-C3 host demo</title>
+<style>
+  :root {
+    --ink: #e8eef7;
+    --muted: #9fb0c7;
+    --paper: #0b1220;
+    --card: #111b2e;
+    --line: #22314b;
+    --amber: #f6b24a;
+    --teal: #5eead4;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; min-height: 100%; }
+  body {
+    background:
+      radial-gradient(900px 500px at 15% -10%, rgba(94, 234, 212, 0.16), transparent 62%),
+      radial-gradient(700px 460px at 95% 8%, rgba(246, 178, 74, 0.14), transparent 64%),
+      var(--paper);
+    color: var(--ink);
+    font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+    line-height: 1.5;
+    padding: clamp(12px, 2.2vw, 28px) clamp(14px, 4vw, 40px);
+  }
+  main { max-width: 1040px; margin: 0 auto; }
+  .eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    color: var(--teal);
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    margin: 0 0 8px;
+  }
+  .dot { width: 9px; height: 9px; border-radius: 50%; background: var(--teal); box-shadow: 0 0 0 4px rgba(94,234,212,0.14); }
+  h1 {
+    font-size: clamp(26px, 4vw, 44px);
+    line-height: 1.05;
+    letter-spacing: -0.025em;
+    margin: 0 0 8px;
+    font-weight: 800;
+  }
+  .sub { color: var(--muted); font-size: clamp(14px, 1.6vw, 17px); line-height: 1.42; margin: 0 0 16px; max-width: 68ch; }
+  .cmd {
+    display: block;
+    background: #0a1322;
+    border: 1px solid var(--line);
+    border-left: 4px solid var(--amber);
+    border-radius: 12px 12px 0 0;
+    padding: 10px 14px;
+    color: var(--amber);
+    font-family: "Cascadia Mono", "JetBrains Mono", Consolas, "Courier New", monospace;
+    font-size: clamp(12px, 1.25vw, 13.5px);
+    overflow-wrap: anywhere;
+  }
+  .cmd .prompt { color: var(--muted); user-select: none; }
+  pre {
+    margin: 0;
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-top: 0;
+    border-radius: 0 0 12px 12px;
+    padding: clamp(10px, 1.6vw, 16px) clamp(14px, 2vw, 20px);
+    color: var(--ink);
+    font-family: "Cascadia Mono", "JetBrains Mono", Consolas, "Courier New", monospace;
+    font-size: clamp(12px, 1.12vw, 13px);
+    line-height: 1.36;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+    tab-size: 2;
+    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.35);
+  }
+  pre .line-head { color: var(--teal); font-weight: 700; }
+  pre .line-result { color: var(--teal); font-weight: 700; }
+  pre .line-alert { color: var(--amber); }
+  pre .tag-alert { color: var(--amber); font-weight: 700; }
+  .foot { color: var(--muted); font-size: 13px; margin-top: 10px; }
+  .foot strong { color: var(--ink); font-weight: 600; }
+</style>
+</head>
+<body>
+<main>
+  <p class="eyebrow"><span class="dot"></span>Phase 2B &middot; ESP32-C3 &middot; host proof</p>
+  <h1>TAR-EDGE-C3 in one command</h1>
+  <p class="sub">Replays the firmware's 10-sample TRS trace and encodes two TCMP alert frames. Shows a durable SleepUntil timer recovered after a restart.</p>
+  <code class="cmd"><span class="prompt">$ </span>cargo run -q -p tar-edge-c3 --example edge_demo</code>
+  <pre>TAR-EDGE-C3 host demo (same trace as firmware, no hardware needed)
+
+<span class="line-head">[1/3] TRS reflex trace</span>
+  config : threshold=3000 cd, hysteresis=200 cd, release=2800 cd
+  trace  : 2200 Normal | 2850 Normal | 3040 Alerted <span class="tag-alert">[ALERT 1]</span> | 3500 Alerted | 3400 Alerted | 2900 Alerted | 2810 Alerted | 2600 Normal | 3000 Alerted <span class="tag-alert">[ALERT 2]</span> | 3100 Alerted
+  alert 1 frame 88 bytes
+    hex   : 54434d500103020001000000000000000000000000000000d06fe5cf8b010000010000000000000001000100
+            01000000000000000000000000000000000000008813000001010c000100e00bb80bc80001000000c67834c1
+    decode: kind=Event payload_type=0x0101 msg_id=1 ts_ms=1700000002000 consumed=88 crc=ok
+    fields: sample=3040 cd threshold=3000 cd hysteresis=200 cd seq=1
+  alert 2 frame 88 bytes
+    hex   : 54434d5001030200020000000000000000000000000000004087e5cf8b010000010000000000000001000100
+            01000000000000000000000000000000000000008813000001010c000100b80bb80bc800020000006933af0b
+    decode: kind=Event payload_type=0x0101 msg_id=2 ts_ms=1700000008000 consumed=88 crc=ok
+    fields: sample=3000 cd threshold=3000 cd hysteresis=200 cd seq=2
+  summary: samples=10 alerts=2 final_state=Alerted
+
+<span class="line-head">[2/3] SleepUntil plan</span>
+  pump   : dispatches=1 timers_materialized=0 idle=true
+  agent  : lifecycle=Sleeping samples=1 alerts=1 state_rev=1 wake_at_utc_ms=1700000002000
+  plan   : DeepSleep wake_at_utc_ms=1700000002000
+  request: timer_id=0x4544474500000001 wake_at_utc_ms=1700000002000
+  guard  : wake_at&lt;=now rejected=true
+
+<span class="line-head">[3/3] Restart recovery</span>
+  reload : lifecycle=Sleeping alerts=1 wake_at_utc_ms=1700000002000
+  before : timers_materialized=0 dispatches=0 idle=true
+  at due : timers_materialized=1 dispatches=1 lifecycle=Enabled wake_at_utc_ms=none alerts=1
+
+<span class="line-result">Result: 2 alerts, 2 TCMP frames decoded (88 bytes each), SleepUntil wake_at_utc_ms=1700000002000 materialized after restart</span></pre>
+  <p class="foot"><strong>Same trace as the firmware.</strong> Captured from this command's real stdout by <code>scripts/render_demo.py</code>.</p>
+</main>
+</body>
+</html>

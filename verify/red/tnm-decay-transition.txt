@@ -1,0 +1,20 @@
+# made by 100x verify mutate
+# command: python -m unittest discover -s experiments/tnr_tnm/tests -p test_tnm.py
+# defect: experiments/tnr_tnm/tnm.py:101 edit: predict breaks equal-weight ties toward the higher token id instead of the lower
+# exit: 1
+# digest: 7d52aef8b7fbcebe
+FAIL  tnm-decay-transition. a planted defect made the check fail at experiments/tnr_tnm/tnm.py:101: edit: predict breaks equal-weight ties toward the higher token id instead of the lower (exit 1)
+........F.
+======================================================================
+FAIL: test_tie_break_is_lower_token_id (test_tnm.TNMNetworkTests.test_tie_break_is_lower_token_id)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<project>\experiments\tnr_tnm\tests\test_tnm.py", line 33, in test_tie_break_is_lower_token_id
+    self.assertEqual(network.predict(0), 2)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 3 != 2
+
+----------------------------------------------------------------------
+Ran 10 tests in 0.033s
+
+FAILED (failures=1)

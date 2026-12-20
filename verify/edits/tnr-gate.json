@@ -1,0 +1,8 @@
+[
+  {
+    "file": "experiments/tnr_tnm/tnr.py",
+    "find": "blended = gate * pattern + (1.0 - gate) * self.matrix[slot]",
+    "replace": "blended = (1.0 - gate) * pattern + gate * self.matrix[slot]",
+    "why": "write blends with the gate inverted, so a zero-gate write overwrites the old pattern"
+  }
+]

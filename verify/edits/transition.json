@@ -1,0 +1,8 @@
+[
+  {
+    "file": "crates/tar-edge-c3/src/trs.rs",
+    "find": "if sample_cd >= self.config.threshold_cd {",
+    "replace": "if sample_cd > self.config.threshold_cd {",
+    "why": "Exact threshold sample no longer triggers the Normal to Alerted crossing"
+  }
+]

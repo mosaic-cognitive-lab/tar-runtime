@@ -1,0 +1,30 @@
+# made by 100x verify mutate
+# command: cargo test -p tar-edge-c3 --test properties prop_invariants -- --exact
+# defect: crates/tar-edge-c3/src/trs.rs:136 edit: Exact release level no longer clears Alerted, leaving the hysteresis band stuck
+# exit: 101
+# digest: 110b5de457a153c7
+FAIL  invariant. a planted defect made the check fail at crates/tar-edge-c3/src/trs.rs:136: edit: Exact release level no longer clears Alerted, leaving the hysteresis band stuck (exit 101)
+Compiling tar-edge-c3 v0.1.0 (<project>\crates\tar-edge-c3)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 1.56s
+     Running tests\properties.rs (D:\CARGO_BUILD\debug\build\tar-edge-c3/2ed23de9164bd7f5\out\properties-2ed23de9164bd7f5.exe)
+
+running 1 test
+test prop_invariants ... FAILED
+
+failures:
+
+---- prop_invariants stdout ----
+
+thread 'prop_invariants' (15752) panicked at crates\tar-edge-c3\tests\properties.rs:403:33:
+assertion `left == right` failed
+  left: Alerted
+ right: Normal
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+
+failures:
+    prop_invariants
+
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 5 filtered out; finished in 0.00s
+
+error: test failed, to rerun pass `-p tar-edge-c3 --test properties`

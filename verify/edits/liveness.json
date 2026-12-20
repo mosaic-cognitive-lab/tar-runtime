@@ -1,0 +1,8 @@
+[
+  {
+    "file": "crates/tar-edge-c3/src/runtime.rs",
+    "find": "if alert.is_some() && self.sleep_after_alert_ms > 0 {",
+    "replace": "if alert.is_some() && self.sleep_after_alert_ms == 0 {",
+    "why": "Alert turns never schedule SleepUntil, so no timer is persisted or woken on restart"
+  }
+]

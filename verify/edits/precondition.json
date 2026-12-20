@@ -1,0 +1,8 @@
+[
+  {
+    "file": "crates/tar-edge-c3/src/sleep.rs",
+    "find": "if wake_at_utc_ms <= now_utc_ms {",
+    "replace": "if wake_at_utc_ms < now_utc_ms {",
+    "why": "A wake_at equal to now is silently accepted instead of refused as InvalidInput"
+  }
+]

@@ -1,0 +1,30 @@
+# made by 100x verify mutate
+# command: cargo test -p tar-edge-c3 --test properties prop_state_domain -- --exact
+# defect: crates/tar-edge-c3/src/runtime.rs:48 edit: EdgeState encode maps Alerted to Normal byte, so decode roundtrip returns the wrong state
+# exit: 101
+# digest: 8e3169a99af74d7d
+FAIL  state. a planted defect made the check fail at crates/tar-edge-c3/src/runtime.rs:48: edit: EdgeState encode maps Alerted to Normal byte, so decode roundtrip returns the wrong state (exit 101)
+Compiling tar-edge-c3 v0.1.0 (<project>\crates\tar-edge-c3)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 1.70s
+     Running tests\properties.rs (D:\CARGO_BUILD\debug\build\tar-edge-c3/2ed23de9164bd7f5\out\properties-2ed23de9164bd7f5.exe)
+
+running 1 test
+test prop_state_domain ... FAILED
+
+failures:
+
+---- prop_state_domain stdout ----
+
+thread 'prop_state_domain' (14500) panicked at crates\tar-edge-c3\tests\properties.rs:105:17:
+assertion `left == right` failed: state Alerted
+  left: EdgeState { reflex_state: Normal, sample_count: 9, alert_count: 1, last_sample_cd: -12, last_alert: Some(AlertEvent { sample_cd: 3040, threshold_cd: -32768, hysteresis_cd: 0, sequence: 2 }) }
+ right: EdgeState { reflex_state: Alerted, sample_count: 9, alert_count: 1, last_sample_cd: -12, last_alert: Some(AlertEvent { sample_cd: 3040, threshold_cd: -32768, hysteresis_cd: 0, sequence: 2 }) }
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+
+failures:
+    prop_state_domain
+
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 5 filtered out; finished in 0.00s
+
+error: test failed, to rerun pass `-p tar-edge-c3 --test properties`

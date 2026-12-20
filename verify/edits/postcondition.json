@@ -1,0 +1,8 @@
+[
+  {
+    "file": "crates/tar-edge-c3/src/sleep.rs",
+    "find": "Some(current) if current <= wake_at => current,",
+    "replace": "Some(current) if current >= wake_at => current,",
+    "why": "plan_sleep picks the latest pending wake time instead of the earliest"
+  }
+]

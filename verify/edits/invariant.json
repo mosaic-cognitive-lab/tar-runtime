@@ -1,0 +1,8 @@
+[
+  {
+    "file": "crates/tar-edge-c3/src/trs.rs",
+    "find": "if sample_cd <= self.config.release_level_cd() {",
+    "replace": "if sample_cd < self.config.release_level_cd() {",
+    "why": "Exact release level no longer clears Alerted, leaving the hysteresis band stuck"
+  }
+]

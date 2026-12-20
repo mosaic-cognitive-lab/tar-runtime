@@ -1,0 +1,35 @@
+ts	id	event	commit	hash	note	result
+2026-12-20T12:26:26Z	state	add	acccdfe	40c3f37e5433881a	TRS reflex state is Normal or Alerted and EdgeState roundtrips both states; SleepPlan is StayAwake or DeepSleep with wake_at > now	unchecked
+2026-12-20T12:26:34Z	transition	add	acccdfe	e7d43d6752afd6c0	observe crosses Normal to Alerted exactly when sample >= threshold with one alert, returns Alerted to Normal exactly when sample <= threshold - hysteresis, and holds with no alert inside the band	unchecked
+2026-12-20T12:26:34Z	precondition	add	acccdfe	40c3f37e5433881a	Negative hysteresis or threshold - hysteresis overflow is refused with InvalidInput; wake_at <= now is refused explicitly and scheduler never stores a wake deadline <= now	unchecked
+2026-12-20T12:26:34Z	postcondition	add	acccdfe	87ad542eb0053e45	Every emitted alert encodes to an 88-byte TCMP Event frame that decodes with matching fields, payload_type 0x0101 and valid CRC32; plan_sleep returns the earliest pending timer due time	unchecked
+2026-12-20T12:26:35Z	invariant	add	acccdfe	8b9675d2a28032f4	Below-threshold samples from Normal never alert, the hysteresis band never chatters, alert count equals crossings, and a full queue returns CapacityExceeded without dropping events	unchecked
+2026-12-20T12:26:35Z	liveness	add	acccdfe	40c3f37e5433881a	Under a durable WalStore and advancing clock a persisted SleepUntil timer materializes as a Wake on the next boot at its due time, and a hot sample yields an alert	unchecked
+2026-12-20T12:26:35Z	state	run	acccdfe	40c3f37e5433881a	exit 0, 1.4 s	holds
+2026-12-20T12:26:37Z	transition	run	acccdfe	e7d43d6752afd6c0	exit 0, 0.2 s	holds
+2026-12-20T12:26:37Z	precondition	run	acccdfe	40c3f37e5433881a	exit 0, 0.2 s	holds
+2026-12-20T12:26:37Z	postcondition	run	acccdfe	87ad542eb0053e45	exit 0, 0.2 s	holds
+2026-12-20T12:26:37Z	invariant	run	acccdfe	8b9675d2a28032f4	exit 0, 0.2 s	holds
+2026-12-20T12:26:38Z	liveness	run	acccdfe	40c3f37e5433881a	exit 0, 0.2 s	holds
+2026-12-20T12:26:49Z	state	mutate	acccdfe	40c3f37e5433881a	killed 1, survived 0, invalid 0. 1 planted. Report in verify/mutation/state.txt	killed 1 of 1
+2026-12-20T12:26:58Z	transition	mutate	acccdfe	e7d43d6752afd6c0	killed 1, survived 0, invalid 0. 1 planted. Report in verify/mutation/transition.txt	killed 1 of 1
+2026-12-20T12:27:02Z	precondition	mutate	acccdfe	40c3f37e5433881a	killed 1, survived 0, invalid 0. 1 planted. Report in verify/mutation/precondition.txt	killed 1 of 1
+2026-12-20T12:27:05Z	postcondition	mutate	acccdfe	87ad542eb0053e45	killed 1, survived 0, invalid 0. 1 planted. Report in verify/mutation/postcondition.txt	killed 1 of 1
+2026-12-20T12:27:08Z	invariant	mutate	acccdfe	8b9675d2a28032f4	killed 1, survived 0, invalid 0. 1 planted. Report in verify/mutation/invariant.txt	killed 1 of 1
+2026-12-20T12:27:12Z	liveness	mutate	acccdfe	40c3f37e5433881a	killed 1, survived 0, invalid 0. 1 planted. Report in verify/mutation/liveness.txt	killed 1 of 1
+2026-12-20T12:27:46Z	postcondition	run	d56c107	00c4d50e48bfa930	exit 0, 2 s	holds
+2026-12-20T12:27:48Z	postcondition	sync	d56c107	00c4d50e48bfa930	cargo fmt line wrap in alert.rs; no logic change	holds
+2026-12-20T13:07:33Z	tnr-gate-invariant	add	e91002b	bc51f123b26e9003	Zero-gate write leaves the stored pattern intact, gated writes protect stored targets against distractors, decay shrinks gates until patterns erase, and overload drops recall only after capacity slots	unchecked
+2026-12-20T13:07:33Z	tnm-decay-transition	add	e91002b	95e2ef5f10bad16b	Observe adds lr to transitions after decay, predict picks the highest weight with lower token id tie-break, decay prunes entries below prune while keeping prediction until pruned, and invalid tokens and params are rejected	unchecked
+2026-12-20T13:07:39Z	tnr-gate-invariant	run	e91002b	bc51f123b26e9003	exit 0, 0.5 s	holds
+2026-12-20T13:07:40Z	tnm-decay-transition	run	e91002b	95e2ef5f10bad16b	exit 0, 0.4 s	holds
+2026-12-20T13:07:42Z	tnr-gate-invariant	mutate	e91002b	bc51f123b26e9003	killed 1, survived 0, invalid 0. 1 planted. Report in verify/mutation/tnr-gate-invariant.txt	killed 1 of 1
+2026-12-20T13:07:44Z	tnm-decay-transition	mutate	e91002b	95e2ef5f10bad16b	killed 1, survived 0, invalid 0. 1 planted. Report in verify/mutation/tnm-decay-transition.txt	killed 1 of 1
+2026-12-20T13:08:06Z	waived-crates-tar-edge-c3-examples-edge-demo-rs	waive	e91002b		demo, renderer and developer check script; presentation and orchestration only, product logic is covered by the library and experiment rules	waived
+2026-12-20T13:08:06Z	waived-scripts-render-demo-py	waive	e91002b		demo, renderer and developer check script; presentation and orchestration only, product logic is covered by the library and experiment rules	waived
+2026-12-20T13:08:06Z	waived-scripts-check-phase2b-py	waive	e91002b		demo, renderer and developer check script; presentation and orchestration only, product logic is covered by the library and experiment rules	waived
+2026-12-20T13:08:06Z	waived-crates-tar-edge-c3-src-bin-firmware-rs	waive	e91002b		firmware entry point wiring the verified library modules to esp-hal; target-only boot loop is not host-testable	waived
+2026-12-20T13:08:07Z	waived-crates-tar-edge-c3-src-lib-rs	waive	e91002b		module wiring, package marker and fixed synthetic trace constants; no state machine logic	waived
+2026-12-20T13:08:07Z	waived-experiments-tnr-tnm-init-py	waive	e91002b		module wiring, package marker and fixed synthetic trace constants; no state machine logic	waived
+2026-12-20T13:08:07Z	waived-crates-tar-edge-c3-src-trace-rs	waive	e91002b		module wiring, package marker and fixed synthetic trace constants; no state machine logic	waived
+2026-12-20T13:08:07Z	waived-experiments-tnr-tnm-run-experiments-py	waive	e91002b		runner, renderer and CLI around the models covered by tnr-gate-invariant and tnm-decay-transition; its own tests cover seed and output handling	waived

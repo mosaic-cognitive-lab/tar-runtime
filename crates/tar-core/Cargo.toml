@@ -1,0 +1,8 @@
+[package]
+name = "tar-core"
+version = "0.1.0"
+edition = "2021"
+description = "Tiny Agent Runtime (TAR-0) core in no_std zero-heap Rust for Host and MCU"
+license = "MIT OR Apache-2.0"
+
+[dependencies]

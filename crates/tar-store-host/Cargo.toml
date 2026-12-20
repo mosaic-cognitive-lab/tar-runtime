@@ -1,0 +1,10 @@
+[package]
+name = "tar-store-host"
+version = "0.1.0"
+edition = "2021"
+description = "Fast zero-dep append-only binary WAL + CRC32 PersistentStore for TAR-0 Host/Gateway"
+license = "MIT OR Apache-2.0"
+
+[dependencies]
+tar-core = { path = "../tar-core" }
+tar-wire = { path = "../tar-wire" }
