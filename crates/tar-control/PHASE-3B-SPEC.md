@@ -39,8 +39,8 @@ Opsi opsional (A1, B2, C2, D2, E2) tidak dipilih; terminal immutable berlaku kec
 ## Rencana pengujian implementasi (EBR)
 
 - Unit tests: `cargo test -p tar-control --test tgm` (lifecycle, `next_ready`, terminal rejection) dan `cargo test -p tar-control --test properties` (`prop_goal_tree_invariants`, `prop_policy_default_deny`, `prop_model_selection_deterministic`).
-- Clean build + workspace: `cargo clean -p tar-control`, lalu `cargo test --workspace` (61 tes, 0 gagal).
-- Target MCU: `cargo check -p tar-control --target riscv32imc-unknown-none-elf`.
+- Clean build + workspace: `cargo clean -p tar-control`, lalu `cargo test --workspace`. Baseline `main` commit `4cf227ace22b63e7e9bacb26aa14f2eda1fe688e`: **61 tes, 0 gagal**. Dengan 6 tes eksperimen pada branch `fase-3b-tgm-design` (commit tes `9c913a1bda68c5543179d6e4f36af63edabb665c`, commit laporan `1e4ebaa5e98af9eb020efcac122a773580ab7700`): **67 tes, 0 gagal**. Angka 70 di laporan eksperimen awal adalah kekeliruan hitung; sudah dikoreksi di `PHASE-3B-EXPERIMENT-REPORT.md`.
+- Target MCU: `cargo check -p tar-control --target riscv32imc-unknown-none-elf` dan `cargo check -p tar-edge-c3 --target riscv32imc-unknown-none-elf` — **lulus** (diverifikasi 2026-12-21 pada commit `1e4ebaa5e98af9eb020efcac122a773580ab7700`; cross-compilation, bukan eksekusi board/emulator).
 - Lint/format: `cargo fmt -p tar-control -- --check`; `cargo clippy -p tar-control --all-targets` (tanpa warning tar-control).
 - Ledger: `100x verify status --root .` (exit 0; 9 holds + 8 waived; mutasi 1/1 tertangkap per aturan tar-control).
 
@@ -48,6 +48,8 @@ Opsi opsional (A1, B2, C2, D2, E2) tidak dipilih; terminal immutable berlaku kec
 
 - `crates/tar-control/tests/tgm.rs`
 - `crates/tar-control/tests/properties.rs` (`prop_goal_tree_invariants`)
+- `crates/tar-control/tests/tgm_phase3b_experiment.rs` (6 tes, branch `fase-3b-tgm-design`, commit `9c913a1bda68c5543179d6e4f36af63edabb665c`)
+- `PHASE-3B-EXPERIMENT-REPORT.md` (branch `fase-3b-tgm-design`): hasil host 67 tes, 0 gagal; rekonsiliasi dengan ADR-021 Accepted; validasi cross-compile RISC-V.
 
 ## Referensi
 
