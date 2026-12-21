@@ -1,3 +1,19 @@
+SUPERSEDED / HISTORICAL EVIDENCE - EMULATOR (ESP-EMU v1.5.0)
+============================================================
+This artifact stays valid as emulator evidence at its revision
+(ESP-EMU v1.5.0, captured 2026-12-20; tar-runtime commit b54454c).
+It is NOT physical-hardware verification.
+
+Any "wake not captured on hardware / hardware verification unfinished"
+caveat tied to this emulator-era trace is superseded by later PHYSICAL
+board evidence on a real ESP32-C3 (COM3):
+  * crates/tar-edge-c3/evidence/edge-phase3b-hw-c3-com3.txt
+    (commit b647a32) - cold boot, 2 TCMP alerts, SleepUntil arming;
+    RTC wake evidenced by USB drop and re-enumeration.
+  * crates/tar-edge-c3/evidence/edge-phase3b-hw-c3-wake-uart.txt
+    (commit 1617466) - direct RTC-wake UART heartbeat via a no-reset reader.
+The original emulator body below is preserved verbatim.
+
 ESP-EMU v1.5.0 (http://localhost:8001), chip esp32c3, firmware tar-edge-c3-merged.bin (4194304 bytes)
 Captured 2026-12-20 from xterm scrollback (cold boot -> TRS/TCMP trace -> SleepUntil -> DSLEEP reset -> RTC wake boot)
 

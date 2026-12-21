@@ -1,3 +1,16 @@
+LATEST HARDWARE EVIDENCE - PHYSICAL BOARD VERIFIED (ESP32-C3, COM3)
+===================================================================
+This is current physical-board evidence at tar-runtime commit b647a32:
+RV32IMC firmware boot, 2 TCMP alert frames and SleepUntil/RTC-timer
+wake arming on the single physical ESP32-C3 board on COM3 documented
+below. No claim is made for any other board.
+
+It supersedes the emulator-only "wake not captured / hardware
+unfinished" caveat in edge-trace-full.txt and
+edge-phase3b-riscv-c3-uart.txt. Direct post-wake UART heartbeat
+evidence is the companion artifact edge-phase3b-hw-c3-wake-uart.txt
+(commit 1617466). The original body below is preserved verbatim.
+
 HARDWARE VERIFIED — ESP32-C3 on COM3 (physical board)
 Captured 2026-12-21 in Mosaic-Cognitive-Lab Phase 3B RISC-V target validation.
 
