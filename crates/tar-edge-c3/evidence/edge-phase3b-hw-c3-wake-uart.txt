@@ -1,3 +1,16 @@
+LATEST HARDWARE EVIDENCE - PHYSICAL BOARD VERIFIED (ESP32-C3, COM3)
+===================================================================
+This is current physical-board evidence at tar-runtime commit 1617466:
+direct RTC-wake verification via a no-reset UART reader on the single
+physical ESP32-C3 board on COM3 documented below. No claim is made for
+any other board.
+
+It resolves the "wake not captured / hardware unfinished" caveat left
+by the emulator artifacts edge-trace-full.txt and
+edge-phase3b-riscv-c3-uart.txt; it complements the cold-boot/TCMP/
+SleepUntil artifact edge-phase3b-hw-c3-com3.txt (commit b647a32).
+The original body below is preserved verbatim.
+
 DIRECT HARDWARE VERIFICATION - ESP32-C3 RTC wake via UART (COM3)
 Generated: 2026-12-21 03:43:31
 ELF: C:\Users\BerkahGreenShop\Documents\Mosaic-Cognitive-Lab\tar-runtime\target\riscv32imc-unknown-none-elf\release\tar-edge-c3
